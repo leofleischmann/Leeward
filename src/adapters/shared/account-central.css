@@ -1,0 +1,90 @@
+/* Leeward adapter: account overview (msgAccountCentral.xhtml, shown when
+ * an account instead of a folder is selected)
+ *
+ * The page sits on a card next to the folder pane (mail-layout.css). Inside,
+ * one surface instead of grey bands: the account name in the title style with
+ * a divider below, quiet section titles, and the setup buttons as secondary
+ * buttons with a brand icon (Thunderbird fills them with the brand colour on
+ * hover). The feature links become subtle buttons.
+ *
+ * Thunderbird sources: mailnews/base/content/msgAccountCentral.xhtml
+ * (#accountCentral, .account-central-header, #accountName,
+ * .account-central-section, .zebra, .section-title, .btn-hub, .btn-link,
+ * .account-options), mail/themes/shared/mail/accountCentral.css.
+ * Coupled with: mail-layout.css (#accountCentralBrowser as a card).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  body:has(> #accountCentral),
+  #accountCentral {
+    background-color: var(--lw-pane-bg) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #accountCentral .account-central-header {
+    background-color: transparent !important;
+    padding: var(--lw-space-16) var(--lw-space-24) !important;
+    border-block-end: 1px solid var(--lw-divider) !important;
+  }
+
+  #accountName,
+  #accountCentral .account-central-title {
+    font-family: var(--lw-title-font) !important;
+    font-size: var(--lw-title-size) !important;
+    font-weight: var(--lw-subject-weight) !important;
+  }
+
+  #accountCentral .account-central-section {
+    background-color: transparent !important;
+    padding-inline: var(--lw-space-24) !important;
+  }
+
+  #accountCentral .section-title {
+    font-size: var(--lw-font-size-body-large) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    margin-block: var(--lw-space-16) var(--lw-space-12) !important;
+  }
+
+  /* Setup and import buttons */
+  #accountCentral .btn-hub {
+    background-color: var(--lw-button-bg) !important;
+    color: var(--lw-button-fg) !important;
+    border: 1px solid var(--lw-button-border) !important;
+    border-radius: var(--lw-button-radius) !important;
+    box-shadow: none !important;
+    min-block-size: var(--lw-button-height) !important;
+    padding-block: var(--lw-space-4) !important;
+  }
+
+  #accountCentral .btn-hub:not([disabled]):hover {
+    background-color: var(--lw-button-hover) !important;
+    color: var(--lw-button-fg) !important;
+  }
+
+  #accountCentral .btn-hub:not([disabled]):active {
+    background-color: var(--lw-button-pressed) !important;
+  }
+
+  #accountCentral .btn-hub::before,
+  #accountCentral .btn-hub:hover::before {
+    color: var(--lw-fg-brand) !important;
+  }
+
+  /* Feature links ("Read messages", "Write a new message", ...) */
+  #accountCentral .btn-link {
+    color: var(--lw-fg-primary) !important;
+    border-radius: var(--lw-button-radius) !important;
+    padding: var(--lw-space-6) var(--lw-space-10) !important;
+  }
+
+  #accountCentral .btn-link:hover {
+    background-color: var(--lw-icon-button-hover) !important;
+  }
+
+  #accountCentral .account-options > .btn-link {
+    margin-inline: 0 var(--lw-space-4) !important;
+  }
+}

@@ -1,0 +1,42 @@
+/* Leeward adapter: chat tab (chat-messenger.inc.xhtml in messenger.xhtml)
+ *
+ * Like the mail tab: toolbar and contact list on the app background,
+ * conversations on a card (#conversationsBox holds the conversations, the
+ * placeholder and the logs). Checked at runtime (tests/runtime/run.py, view
+ * "chat").
+ *
+ * Thunderbird sources: mail/components/im/content/chat-messenger.inc.xhtml
+ * (#chatTabPanel, #chat-view-toolbox, #chat-toolbar, #listPaneBox,
+ * #contactlistbox, #conversationsBox, #noConvScreen, #logDisplay).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #chatTabPanel,
+  #chatTabPanel :is(#chat-view-toolbox, #chat-toolbar, #listPaneBox) {
+    background-color: var(--lw-bg-app) !important;
+    background-image: none !important;
+    color: var(--lw-fg-primary) !important;
+    border: none !important;
+  }
+
+  #chatTabPanel #contactlistbox {
+    background-color: var(--lw-nav-bg) !important;
+    border: none !important;
+  }
+
+  #chatTabPanel #conversationsBox {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: 0 var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Inside the card: the placeholder without an account and the chat logs. */
+  #chatTabPanel #conversationsBox > :is(#noConvScreen, #logDisplay) {
+    background-color: var(--lw-pane-bg) !important;
+  }
+}

@@ -1,0 +1,100 @@
+/* Leeward adapter: reading pane (about:message)
+ *
+ * Subject first in the display font, sender with a round avatar, actions as
+ * compact icon buttons (labels stay available as tooltips), generous spacing.
+ * Also used when a message opens in its own tab or window.
+ *
+ * The header is a grid (.message-header-container), so the subject row can be
+ * moved to the top with `order` without touching the DOM. Icon-only buttons
+ * reuse what Thunderbird's own "icons only" header option hides
+ * (.toolbarbutton-text, messageHeader.css).
+ *
+ * Thunderbird sources: mail/base/content/aboutMessage.xhtml,
+ * mail/base/content/msgHdrView.inc.xhtml (#messageHeader,
+ * #headerSubjectSecurityContainer, #expandedsubjectBox, #expandedsubjectLabel,
+ * #expandedfromBox, #header-view-toolbox), mail/themes/shared/mail/messageHeader.css
+ * (--recipient-avatar-*).
+ * Coupled with: mail-layout.css (card around the pane).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  html:has(#messageHeader),
+  html:has(#messageHeader) body,
+  #messagepanebox {
+    background-color: var(--lw-pane-bg) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #messageHeader {
+    background-color: var(--lw-pane-bg) !important;
+    color: var(--lw-fg-primary) !important;
+    padding: var(--lw-space-20) var(--lw-space-24) var(--lw-space-12) !important;
+    row-gap: var(--lw-space-8) !important;
+    border-block-end: 1px solid var(--lw-divider) !important;
+
+    --recipient-avatar-size: var(--lw-avatar-size-large) !important;
+    --recipient-avatar-color: var(--lw-avatar-fg) !important;
+    --recipient-avatar-background-color: var(--lw-avatar-bg) !important;
+  }
+
+  #headerSubjectSecurityContainer {
+    order: -1 !important;
+    padding-block-end: var(--lw-space-8) !important;
+  }
+
+  #expandedsubjectBox {
+    font-family: var(--lw-title-font) !important;
+    font-size: var(--lw-subject-size) !important;
+    font-weight: var(--lw-subject-weight) !important;
+    line-height: var(--lw-subject-line-height) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #expandedsubjectLabel {
+    display: none !important;
+  }
+
+  #expandedfromBox {
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  :is(#expandedtoRow, #expandedccRow, .message-header-datetime) {
+    color: var(--lw-fg-secondary) !important;
+  }
+
+  /* Actions: compact icon buttons with a rounded hover */
+  #header-view-toolbox .toolbarbutton-text {
+    display: none !important;
+  }
+
+  #header-view-toolbox :is(.toolbarbutton-1, toolbarbutton),
+  #header-view-toolbox .toolbarbutton-menubutton-button,
+  #header-view-toolbox .toolbarbutton-menubutton-dropmarker {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--lw-icon-button-fg) !important;
+    border-radius: var(--lw-button-radius) !important;
+    min-block-size: var(--lw-icon-button-size) !important;
+  }
+
+  #header-view-toolbox :is(.toolbarbutton-1, toolbarbutton):not([is="toolbarbutton-menu-button"]) {
+    min-inline-size: var(--lw-icon-button-size) !important;
+    justify-content: center !important;
+  }
+
+  #header-view-toolbox :is(.toolbarbutton-1, toolbarbutton):hover,
+  #header-view-toolbox .toolbarbutton-menubutton-button:hover,
+  #header-view-toolbox .toolbarbutton-menubutton-dropmarker:hover {
+    background-color: var(--lw-icon-button-hover) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  :is(#attachmentView, #attachmentBar) {
+    background-color: var(--lw-pane-bg) !important;
+    border-color: var(--lw-divider) !important;
+  }
+}

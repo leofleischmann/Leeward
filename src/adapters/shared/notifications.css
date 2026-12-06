@@ -1,0 +1,116 @@
+/* Leeward adapter: message bars (every document)
+ *
+ * Thunderbird's notifications (junk, blocked remote content, read receipts,
+ * the attachment reminder in compose, offline and update notices) are
+ * <notification-message> elements: Gecko's message bar with its parts in a
+ * shadow root. Thunderbird paints warnings bright yellow with a drop shadow;
+ * Leeward shows a calm bar tinted by intent, a hairline stroke and an
+ * intent-coloured icon. Thunderbird's types map to the intents: info and
+ * system -> info, warning -> warning, error and critical -> error, success.
+ *
+ * Colours go through the bar's own variables, set on the host element:
+ * Thunderbird declares them there (infobar.css), so values on :root would
+ * lose. The same holds for the colours of the action buttons. The container's
+ * drop shadow and the icon colour live inside the shadow root; user sheets
+ * apply inside shadow trees, so a structural selector reaches them there (the
+ * theme build is an author sheet: its bars get the colours, not those two).
+ * --message-bar-icon-color is read by Gecko's moz-message-bar.css, which is
+ * not part of the Thunderbird sources (allowlisted in tests/static).
+ *
+ * Thunderbird sources: mail/themes/shared/mail/infobar.css (overrides
+ * chrome://global/content/elements/infobar.css: :host(notification-message),
+ * div.container, div.icon-container, img.icon, --message-bar-*, --button-*),
+ * mail/base/content/aboutMessage.xhtml (#mail-notification-top),
+ * mail/themes/shared/mail/messageHeader.css (.notificationbox-stack),
+ * mail/components/compose/content/messengercompose.xhtml
+ * (#compose-notification-bottom), mail/themes/shared/mail/messengercompose.css.
+ * Coupled with: reading-pane.css (bars use the header's inset).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  notification-message {
+    --message-bar-background-color: var(--lw-messagebar-info-bg) !important;
+    --message-bar-text-color: var(--lw-messagebar-fg) !important;
+    --message-bar-icon-color: var(--lw-messagebar-info-icon) !important;
+    --button-background-color: var(--lw-button-bg) !important;
+    --button-background-color-hover: var(--lw-button-hover) !important;
+    --button-background-color-active: var(--lw-button-pressed) !important;
+    --button-border-color: var(--lw-button-border) !important;
+    --button-border-color-active: var(--lw-button-border) !important;
+    --button-text-color: var(--lw-button-fg) !important;
+    --button-text-color-hover: var(--lw-button-fg) !important;
+    --button-text-color-active: var(--lw-button-fg) !important;
+    border: 1px solid var(--lw-messagebar-info-stroke) !important;
+    border-radius: var(--lw-messagebar-radius) !important;
+  }
+
+  notification-message[type="warning"] {
+    --message-bar-background-color: var(--lw-messagebar-warning-bg) !important;
+    --message-bar-icon-color: var(--lw-messagebar-warning-icon) !important;
+    border-color: var(--lw-messagebar-warning-stroke) !important;
+  }
+
+  notification-message:is([type="error"], [type="critical"]) {
+    --message-bar-background-color: var(--lw-messagebar-error-bg) !important;
+    --message-bar-icon-color: var(--lw-messagebar-error-icon) !important;
+    border-color: var(--lw-messagebar-error-stroke) !important;
+  }
+
+  notification-message[type="success"] {
+    --message-bar-background-color: var(--lw-messagebar-success-bg) !important;
+    --message-bar-icon-color: var(--lw-messagebar-success-icon) !important;
+    border-color: var(--lw-messagebar-success-stroke) !important;
+  }
+
+  /* Inside the shadow root: the host carries background and stroke, the
+     container no shadow; the icon takes the intent colour. */
+  div.container:has(> div.icon-container) {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Icon on the first line when the actions wrap below the text */
+  div.container:has(> div.icon-container) {
+    align-items: flex-start !important;
+  }
+
+  div.container > div.icon-container {
+    padding-block-start: var(--lw-space-4) !important;
+  }
+
+  div.container > div.icon-container > img.icon {
+    color: var(--message-bar-icon-color) !important;
+  }
+
+  notification-message .notification-button {
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  /* Reading pane: the bars sit between header and message, inset like the
+     header, on the pane instead of a grey band. */
+  #mail-notification-top {
+    border-block-end: none !important;
+  }
+
+  #mail-notification-top > .notificationbox-stack {
+    background-color: transparent !important;
+    padding: var(--lw-messagebar-gap) var(--lw-space-24) 0 !important;
+  }
+
+  #mail-notification-top notification-message {
+    margin: 0 0 var(--lw-messagebar-gap) !important;
+  }
+
+  /* Compose window: the attachment reminder below the editor card */
+  #compose-notification-bottom > .notificationbox-stack {
+    background-color: transparent !important;
+    padding: 0 var(--lw-pane-gap) !important;
+  }
+
+  #compose-notification-bottom notification-message {
+    margin: 0 0 var(--lw-pane-gap) !important;
+  }
+}

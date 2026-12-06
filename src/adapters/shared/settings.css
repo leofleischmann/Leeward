@@ -1,0 +1,46 @@
+/* Leeward adapter: settings (about:preferences)
+ *
+ * Only reachable with the userChrome.css build: the settings document has no
+ * lightweightthemes attribute, so the theme build's stylesheet never loads
+ * there. Category list on the app background, content as a card.
+ *
+ * Thunderbird sources: mail/components/preferences/preferences.xhtml
+ * (#MailPreferences, #categories, #preferencesContainer, .main-content),
+ * mail/themes/shared/mail/preferences/preferences.css.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #MailPreferences,
+  #MailPreferences body {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #MailPreferences #categories {
+    background-color: var(--lw-nav-bg) !important;
+  }
+
+  #MailPreferences #categories > richlistitem {
+    border-radius: var(--lw-nav-item-radius) !important;
+  }
+
+  #MailPreferences #categories > richlistitem:hover {
+    background-color: var(--lw-nav-item-hover) !important;
+  }
+
+  #MailPreferences #categories > richlistitem[selected] {
+    background-color: var(--lw-nav-item-selected) !important;
+    color: var(--lw-fg-primary) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  #MailPreferences .main-content {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: var(--lw-pane-gap) !important;
+  }
+}

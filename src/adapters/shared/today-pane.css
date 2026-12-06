@@ -1,0 +1,78 @@
+/* Leeward adapter: today pane (agenda next to the mail tab and the
+ * calendar, View -> Today Pane)
+ *
+ * A card like the message list and reading pane, on the window's right edge:
+ * header with a divider, the mini month and the agenda on the card instead of
+ * grey bands, appointments as rounded rows. The splitter stays draggable but
+ * invisible.
+ *
+ * Thunderbird sources: calendar/base/content/calendar-today-pane.inc.xhtml
+ * (#today-splitter, #today-pane-panel, .sidebar-header, #today-pane-header,
+ * .today-subpane, #today-minimonth-box, #agenda-toolbar, #agenda),
+ * calendar/base/content/today-pane-agenda.js (.agenda-listitem,
+ * .agenda-listitem-details, .agenda-date-header),
+ * calendar/base/themes/common/today-pane.css.
+ * Coupled with: mail-layout.css (gap to the reading pane), calendar.css
+ * (mini month).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #today-pane-panel {
+    background-color: var(--lw-pane-bg) !important;
+    color: var(--lw-fg-primary) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: 0 var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+    overflow: hidden !important;
+  }
+
+  #today-pane-panel > .sidebar-header {
+    background-color: transparent !important;
+    border-block-end: 1px solid var(--lw-divider) !important;
+    padding: var(--lw-space-6) var(--lw-space-8) var(--lw-space-6) var(--lw-space-16) !important;
+  }
+
+  #today-pane-header {
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  #today-pane-panel .today-subpane,
+  #today-minimonth-box,
+  #agenda-container,
+  #agenda {
+    background-color: transparent !important;
+    border-color: var(--lw-divider) !important;
+  }
+
+  #today-pane-panel toolbarbutton {
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  #agenda .agenda-date-header {
+    color: var(--lw-list-header-meta) !important;
+    font-size: var(--lw-list-header-size) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  #agenda > .agenda-listitem {
+    border-radius: var(--lw-row-radius) !important;
+    margin-inline: var(--lw-space-6) !important;
+  }
+
+  #agenda > .agenda-listitem:hover {
+    background-color: var(--lw-row-hover) !important;
+  }
+
+  #agenda > .agenda-listitem:is(.selected, [aria-selected="true"]) {
+    background-color: var(--lw-row-selected) !important;
+    color: var(--lw-row-fg) !important;
+  }
+
+  #today-splitter {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+}

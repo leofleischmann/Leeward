@@ -1,0 +1,132 @@
+{
+  "attr:data-server-type": {
+    "reason": "Set from JavaScript (about3Pane.js) on folder rows; checked at runtime."
+  },
+  "var-set:--panel-border-color": {
+    "reason": "Read by Gecko's toolkit popup.css, which is not part of the comm sources."
+  },
+  "var-set:--panel-border-radius": {
+    "reason": "Read by Gecko's toolkit and subdialog styles outside the fetched files."
+  },
+  "class:read-status-column": {
+    "majors": [
+      "153"
+    ],
+    "reason": "Added in 161; the same rule also matches .thread-card-column:first-child, which exists in 153."
+  },
+  "var-set:--tree-pane-background": {
+    "since": "162",
+    "reason": "Removed in 162; 153 and 161 still read it (group rows in threadCard.css). Harmless where unused. Remove it from src/bridge/shared.css once no supported major reads it."
+  },
+  "var-set:--message-bar-icon-color": {
+    "reason": "Read by Gecko's toolkit moz-message-bar.css (icon colour of a notification bar), which is not part of the comm sources."
+  },
+  "var-use:--message-bar-icon-color": {
+    "reason": "notifications.css passes the intent colour set on the bar host into its shadow root through Gecko's own variable (see var-set)."
+  },
+  "var-set:--button-background-color-hover": {
+    "majors": [
+      "153"
+    ],
+    "reason": "153's infobar.css declares it on the bar and Gecko's toolkit button styles read it; from 161 on infobar.css reads it as well."
+  },
+  "var-set:--button-background-color-active": {
+    "majors": [
+      "153"
+    ],
+    "reason": "153's infobar.css declares it on the bar and Gecko's toolkit button styles read it; from 161 on infobar.css reads it as well."
+  },
+  "var-set:--background-color-canvas": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--text-color-deemphasized": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--border-color-interactive": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--border-color-deemphasized": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--card-border-color": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--color-accent-primary": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--color-accent-primary-hover": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--color-accent-primary-active": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--button-background-color-primary-hover": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--button-background-color-primary-active": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--button-text-color-primary": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--button-border-color-primary": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--border-radius-medium": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--border-radius-large": {
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties)."
+  },
+  "var-set:--border-radius-small": {
+    "majors": [
+      "153"
+    ],
+    "reason": "Gecko design token (toolkit design-system tokens), read by the add-ons manager, account settings and Gecko's dialog widgets, which are not part of the comm sources; checked at runtime (run.py views addons, account-settings, settings-dialog, folder-properties). From 161 on Thunderbird's own sources read it too."
+  },
+  "element:categories-box": {
+    "reason": "Gecko's add-ons manager (toolkit aboutaddons.html), not part of the comm sources; checked at runtime."
+  },
+  "element:moz-page-nav-button": {
+    "reason": "Gecko's add-ons manager (toolkit aboutaddons.html), not part of the comm sources; checked at runtime."
+  },
+  "id:page-header": {
+    "reason": "Gecko's add-ons manager (toolkit aboutaddons.html), not part of the comm sources; checked at runtime."
+  },
+  "var-set:--page-nav-button-border-radius": {
+    "reason": "Read by Gecko's toolkit moz-page-nav-button.css (categories of the add-ons manager), not part of the comm sources."
+  },
+  "var-set:--page-nav-button-text-color-hover": {
+    "reason": "Read by Gecko's toolkit moz-page-nav-button.css (categories of the add-ons manager), not part of the comm sources."
+  },
+  "var-set:--page-nav-button-background-color-hover": {
+    "reason": "Read by Gecko's toolkit moz-page-nav-button.css (categories of the add-ons manager), not part of the comm sources."
+  },
+  "var-set:--page-nav-button-background-color-selected": {
+    "reason": "Read by Gecko's toolkit moz-page-nav-button.css (categories of the add-ons manager), not part of the comm sources."
+  },
+  "var-set:--background-color-information": {
+    "reason": "Gecko design token read by Gecko's toolkit moz-message-bar.css (message bars of the add-ons manager and dialogs), not part of the comm sources; checked at runtime (run.py view addons)."
+  },
+  "var-set:--background-color-warning": {
+    "reason": "Gecko design token read by Gecko's toolkit moz-message-bar.css (message bars of the add-ons manager and dialogs), not part of the comm sources; checked at runtime (run.py view addons)."
+  },
+  "var-set:--background-color-critical": {
+    "reason": "Gecko design token read by Gecko's toolkit moz-message-bar.css (message bars of the add-ons manager and dialogs), not part of the comm sources; checked at runtime (run.py view addons)."
+  },
+  "var-set:--background-color-success": {
+    "reason": "Gecko design token read by Gecko's toolkit moz-message-bar.css (message bars of the add-ons manager and dialogs), not part of the comm sources; checked at runtime (run.py view addons)."
+  },
+  "var-set:--icon-color-information": {
+    "reason": "Gecko design token read by Gecko's toolkit moz-message-bar.css (message bars of the add-ons manager and dialogs), not part of the comm sources; checked at runtime (run.py view addons)."
+  },
+  "var-set:--icon-color-warning": {
+    "reason": "Gecko design token read by Gecko's toolkit moz-message-bar.css (message bars of the add-ons manager and dialogs), not part of the comm sources; checked at runtime (run.py view addons)."
+  },
+  "var-set:--icon-color-critical": {
+    "reason": "Gecko design token read by Gecko's toolkit moz-message-bar.css (message bars of the add-ons manager and dialogs), not part of the comm sources; Thunderbird sets it on its own bars only."
+  },
+  "var-set:--icon-color-success": {
+    "reason": "Gecko design token read by Gecko's toolkit moz-message-bar.css (message bars of the add-ons manager and dialogs), not part of the comm sources; Thunderbird sets it on its own bars only."
+  }
+}

@@ -1,0 +1,15 @@
+/* Leeward variant "flat" (off by default): the panes side by side without
+ * gaps, shadows or round outer corners; hairlines separate them. Rows,
+ * buttons and fields keep their corners (the corners setting).
+ * On: pref leeward.flat = true (userChrome build). Tokens only.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+:root {
+  --lw-pane-gap: 0px;
+  --lw-pane-radius: 0px;
+  --lw-pane-shadow: 0 0 0 1px var(--lw-divider);
+  --lw-tab-active-shadow: none;
+}

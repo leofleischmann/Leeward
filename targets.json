@@ -1,0 +1,149 @@
+{
+  "name": "Leeward",
+  "version": "0.0.1",
+  "addon_id": "{8d94a84c-6ea8-4bda-8a18-5b9e6fa5f403}",
+  "description": "A more modern design for Thunderbird: mail, compose, address book and calendar. An independent community project, not made by Mozilla.",
+  "description_de": "Ein moderneres Design für Thunderbird: Mail, Verfassen, Adressbuch und Kalender. Ein unabhängiges Community-Projekt, nicht von Mozilla.",
+  "layers": [
+    "tokens/primitives.css",
+    "tokens/semantic.css",
+    "tokens/components.css",
+    "bridge/shared.css"
+  ],
+  "adapters": [
+    "global",
+    "window",
+    "app-rail",
+    "tabs",
+    "menus",
+    "search",
+    "mail-layout",
+    "folder-pane",
+    "message-list",
+    "reading-pane",
+    "multi-message",
+    "notifications",
+    "findbar",
+    "account-central",
+    "search-results",
+    "compose",
+    "addressbook",
+    "calendar",
+    "today-pane",
+    "settings",
+    "addons-manager",
+    "chat",
+    "dialogs",
+    "event-dialog",
+    "mail-windows"
+  ],
+  "content_documents": [
+    "about:addressbook",
+    "about:preferences",
+    "chrome://messenger/content/multimessageview.xhtml",
+    "about:addons",
+    "about:accountsettings",
+    "chrome://messenger/content/am-",
+    "chrome://messenger/content/preferences/",
+    "chrome://messenger/content/addressbook/abContactsPanel.xhtml",
+    "about:downloads",
+    "about:import"
+  ],
+  "addons": {
+    "conversations": {
+      "name": "Conversations For Thunderbird",
+      "url": "chrome://conversations/content/",
+      "files": [
+        "adapters/addons/conversations.css"
+      ]
+    }
+  },
+  "features": {
+    "appbar-brand": {
+      "default": true,
+      "after": "@tokens",
+      "files": [
+        "variants/appbar-brand.css"
+      ],
+      "description": "Blue app bar with a white search field (off: the app bar blends into the background).",
+      "description_de": "Blaue Kopfleiste mit weißem Suchfeld (aus: die Kopfleiste geht im Hintergrund auf)."
+    },
+    "flat": {
+      "default": false,
+      "after": "@tokens",
+      "files": [
+        "variants/flat.css"
+      ],
+      "description": "Flat surfaces: the panes side by side without gaps, shadows or round outer corners.",
+      "description_de": "Flache Flächen: die Bereiche ohne Abstände, Schatten und runde Außenecken nebeneinander."
+    },
+    "contrast": {
+      "default": false,
+      "after": "@tokens",
+      "files": [
+        "variants/contrast.css"
+      ],
+      "description": "More contrast: darker secondary text and stronger lines.",
+      "description_de": "Mehr Kontrast: dunklere Nebentexte und kräftigere Linien."
+    },
+    "mono-folder-icons": {
+      "default": true,
+      "after": "folder-pane",
+      "files": [
+        "adapters/shared/folder-pane-mono.css"
+      ],
+      "description": "One calm colour for every folder icon (off: Thunderbird's colour per folder type).",
+      "description_de": "Eine ruhige Farbe für alle Ordnersymbole (aus: Thunderbirds Farbe je Ordnerart)."
+    }
+  },
+  "channels": {
+    "esr153": {
+      "label": "Thunderbird ESR 153",
+      "majors": {
+        "153": {
+          "repository": "releases/comm-esr153"
+        }
+      }
+    },
+    "release": {
+      "label": "Thunderbird 161 and newer",
+      "newer": true,
+      "majors": {
+        "161": {
+          "repository": "releases/comm-release",
+          "rev": "THUNDERBIRD_161_0_RELEASE"
+        }
+      },
+      "follow": [
+        "releases/comm-release"
+      ]
+    }
+  },
+  "required_prefs": {
+    "toolkit.legacyUserProfileCustomizations.stylesheets": {
+      "value": true,
+      "why": "Lets Thunderbird load the stylesheets in the profile's chrome folder",
+      "why_de": "Erlaubt Thunderbird, die Stylesheets im Ordner chrome des Profils zu laden"
+    }
+  },
+  "recommended_prefs": {
+    "mail.threadpane.cardsview.rowcount": {
+      "value": 2,
+      "why": "Two-line message cards",
+      "why_de": "Mailkarten mit zwei Zeilen",
+      "reason": "Two-line message cards (sender and time, then subject), the layout the list design is built for."
+    },
+    "mail.addressDisplayFormat": {
+      "value": 2,
+      "why": "Sender names without addresses",
+      "why_de": "Absender nur mit Namen",
+      "reason": "Show sender names without the address in angle brackets."
+    },
+    "mail.fixed_width_messages": {
+      "value": false,
+      "why": "Plain-text mail in the normal font",
+      "why_de": "Text-Mails in normaler Schrift",
+      "reason": "Show plain-text messages in the normal proportional font."
+    }
+  }
+}

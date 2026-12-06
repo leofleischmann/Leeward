@@ -1,0 +1,91 @@
+/* Leeward adapter: summary of several selected messages
+ * (multimessageview.xhtml in the reading pane)
+ *
+ * Same structure as the reading pane: a header with the count in the subject
+ * style and the actions as icon buttons (the toolbox rules of
+ * reading-pane.css apply here too, same IDs), then the messages as rows like
+ * in the message list: no dividers, unread with the brand pill on the start
+ * edge and a brand subject instead of a green dot.
+ *
+ * Thunderbird sources: mail/base/content/multimessageview.xhtml (#headingWrapper,
+ * #heading, #summaryTitle, #summarySubtitle, #content, #messageList, #footer,
+ * threadTemplate/multiSelectionTemplate: .item-header, .primary, .snippet,
+ * .date, .count, .info), mail/themes/shared/mail/multimessageview.css
+ * (li.unread::before).
+ * Coupled with: reading-pane.css (#header-view-toolbox), message-list.css
+ * (same row tokens).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  body:has(> #headingWrapper) {
+    background-color: var(--lw-pane-bg) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #headingWrapper {
+    background-color: var(--lw-pane-bg) !important;
+    color: var(--lw-fg-primary) !important;
+    padding: var(--lw-space-20) var(--lw-space-24) var(--lw-space-12) !important;
+    border-block-end: 1px solid var(--lw-divider) !important;
+  }
+
+  #heading {
+    font-family: var(--lw-title-font) !important;
+    font-size: var(--lw-subject-size) !important;
+    font-weight: var(--lw-subject-weight) !important;
+    line-height: var(--lw-subject-line-height) !important;
+  }
+
+  #summarySubtitle {
+    font-family: var(--lw-font-family) !important;
+    font-size: var(--lw-list-header-size) !important;
+    font-weight: var(--lw-weight-regular) !important;
+    color: var(--lw-list-header-meta) !important;
+  }
+
+  body:has(> #headingWrapper) > #content {
+    padding: var(--lw-space-12) var(--lw-space-16) !important;
+  }
+
+  #messageList > li {
+    margin-block-end: var(--lw-space-2) !important;
+    padding: var(--lw-space-6) var(--lw-space-12) var(--lw-space-8) var(--lw-space-16) !important;
+    border: none !important;
+    border-radius: var(--lw-row-radius) !important;
+  }
+
+  #messageList > li.unread::before {
+    content: "" !important;
+    inset-block: var(--lw-space-10) !important;
+    inset-inline-start: var(--lw-space-4) !important;
+    inline-size: var(--lw-indicator-width) !important;
+    background-color: var(--lw-row-unread-indicator) !important;
+    border-radius: var(--lw-indicator-radius) !important;
+  }
+
+  #messageList .item-header {
+    padding-block: var(--lw-space-2) !important;
+  }
+
+  #messageList > li.unread .primary {
+    color: var(--lw-row-unread-subject) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  #messageList :is(.date, .count) {
+    color: var(--lw-row-meta) !important;
+    font-size: var(--lw-row-meta-size) !important;
+  }
+
+  #messageList .snippet {
+    color: var(--lw-row-fg-secondary) !important;
+  }
+
+  #footer .info {
+    color: var(--lw-row-meta) !important;
+    padding-inline-start: var(--lw-space-16) !important;
+  }
+}

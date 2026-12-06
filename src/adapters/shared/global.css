@@ -1,0 +1,22 @@
+/* Leeward adapter: global type, scrollbars and focus (every document)
+ *
+ * Applies in all documents the build reaches. Kept small on purpose:
+ * everything else is scoped to one document by its root element or IDs.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not (forced-colors) {
+  :root {
+    font-family: var(--lw-font-family) !important;
+    /* Inherited by every scroll container. */
+    scrollbar-color: var(--lw-scrollbar-thumb) transparent !important;
+  }
+
+  /* Thin scrollbars everywhere (not inherited, so set per element). */
+  :root,
+  :root * {
+    scrollbar-width: thin !important;
+  }
+}

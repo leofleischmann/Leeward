@@ -1,0 +1,124 @@
+/* Leeward adapter: windows and pages beyond the main views
+ *
+ * The message filters, the activity manager, account settings and the
+ * contacts sidebar of the compose window (the event and task windows:
+ * event-dialog.css). Buttons,
+ * fields and menus already follow the bridge (Gecko's design tokens and
+ * Thunderbird's --button-*); here the surfaces: the app background around,
+ * lists and pages on cards. Other dialogs (folder properties, the settings'
+ * dialogs) only need the bridge.
+ * Account settings and the settings' dialogs are only reachable with the
+ * userChrome.css build (no lightweightthemes attribute). Each surface has its
+ * runtime check (tests/runtime/run.py views filters, activity,
+ * folder-properties, account-settings, settings-dialog, contacts).
+ *
+ * Thunderbird sources: mail/base/content/FilterListDialog.xhtml
+ * (#filterListDialog, #filterList), mail/components/activity/content/
+ * activity.xhtml (#activityManager, #activityContainer, #activityView,
+ * #clearListButton), mailnews/base/prefs/content/AccountManager.xhtml
+ * (#accountTreeBox, #accounttree, #contentFrame), mailnews/base/prefs/content/
+ * am-main.xhtml (#containerBox), mailnews/base/prefs/content/am-smtp.xhtml
+ * (#smtpServerInfoBox), mail/components/addrbook/content/
+ * abContactsPanel.xhtml (#abContactsPanel, #abResultsTree, #peopleSearchInput);
+ * dialog windows: an <html> root with body > dialog (e.g.
+ * mail/base/content/FilterEditor.xhtml, folderProps.xhtml).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  /* Dialog windows (filter rules, new and renamed folder, folder and address
+     book properties, prompts) are left on the system's dialog colour, which
+     in dark is not Leeward's grey: the card colour, like the settings'
+     dialogs. The about dialog has its own look and no such structure. */
+  :root:has(> body > dialog) {
+    background-color: var(--lw-bg-card) !important;
+  }
+
+  /* Their text fields and lists keep Gecko's field colour (violet in dark).
+     Only the background: disabled and focused fields keep text and border. */
+  :root:has(> body > dialog) :is(input:is(:not([type]), [type="text"], [type="number"], [type="search"],
+                                          [type="email"], [type="url"], [type="password"]),
+                                 textarea, richlistbox) {
+    background-color: var(--lw-input-bg) !important;
+  }
+
+  /* Message filters and the activity manager: app background, list as card */
+  :root:is(#filterListDialog, #activityManager),
+  :root:is(#filterListDialog, #activityManager) > body {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #filterListDialog #filterList,
+  #activityManager #activityView {
+    background-color: var(--lw-pane-bg) !important;
+    border: none !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+  }
+
+  /* The activity list fills the window edge to edge: space around the card. */
+  #activityManager #activityContainer:has(> #activityView) {
+    box-sizing: border-box !important;
+    gap: var(--lw-pane-gap) !important;
+    padding: var(--lw-pane-gap) !important;
+  }
+
+  #activityManager #activityContainer > #clearListButton {
+    margin: 0 !important;
+  }
+
+  /* Account settings: the account list like the folder pane, the page as card */
+  body:has(> #accountTreeBox),
+  #accountTreeBox {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #accountTreeBox #accounttree {
+    background-color: transparent !important;
+  }
+
+  /* The frame fills its column (width and height 100%), so the gap around the
+     card is the column's padding; a margin on the frame would overflow. */
+  body:has(> #accountTreeBox) > aside:has(> #contentFrame) {
+    background-color: var(--lw-bg-app) !important;
+    box-sizing: border-box !important;
+    padding: var(--lw-pane-gap) var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+  }
+
+  body:has(> #accountTreeBox) #contentFrame {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+  }
+
+  /* Outgoing server details: Thunderbird's translucent grey box is bright on
+     the dark card; a quiet box instead. */
+  #smtpServerInfoBox {
+    background-color: var(--lw-bg-card-subtle) !important;
+  }
+
+  html:has(#containerBox),
+  html:has(#containerBox) > body {
+    background-color: var(--lw-pane-bg) !important;
+  }
+
+  /* Contacts sidebar in the compose window */
+  #abContactsPanel,
+  #abContactsPanel > body {
+    background-color: var(--lw-nav-bg) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #abContactsPanel #peopleSearchInput {
+    border-radius: var(--lw-input-radius) !important;
+  }
+
+  #abContactsPanel #abResultsTree {
+    background-color: transparent !important;
+    border: none !important;
+  }
+}

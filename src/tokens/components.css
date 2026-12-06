@@ -1,0 +1,198 @@
+/* Leeward – layer 2: component tokens
+ *
+ * Each component of the design system is described by tokens, never by
+ * selectors: CSS has no mixins, so "what a list row looks like" is expressed
+ * as values that an adapter binds to Thunderbird's elements. Changing a
+ * component means changing a token here; adapters stay untouched.
+ *
+ * tools/csslint.py fails on tokens that are used but not defined, and on
+ * tokens here that nothing uses.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+:root {
+  /* Indicators: the short brand pill that marks the selected folder, the
+     active space and unread messages */
+  --lw-indicator-width: 3px;
+  --lw-indicator-radius: var(--lw-radius-sm);
+
+  /* Dividers inside a pane (reading-pane header, compose toolbars, lists) */
+  --lw-divider: var(--lw-stroke-subtle);
+
+  /* App bar (window header with title and search) */
+  --lw-appbar-height: 48px;
+  --lw-appbar-title: "Thunderbird";
+  --lw-appbar-title-size: var(--lw-font-size-body-large);
+  --lw-appbar-search-width: 640px;
+  --lw-appbar-search-height: 34px;
+  --lw-appbar-search-radius: var(--lw-radius-xl);
+
+  /* Panes: message list, reading pane and compose body are cards */
+  --lw-pane-bg: var(--lw-bg-card);
+  --lw-pane-radius: var(--lw-radius-2xl);
+  --lw-pane-shadow: var(--lw-elevation-1);
+  --lw-pane-gap: var(--lw-space-8);
+
+  /* Titles */
+  --lw-title-font: var(--lw-font-display);
+  --lw-title-size: var(--lw-font-size-title);
+  --lw-subject-size: var(--lw-font-size-title-large);
+  --lw-subject-weight: var(--lw-weight-semibold);
+  --lw-subject-line-height: var(--lw-line-height-title);
+
+  /* Navigation lists (folder tree, address books, settings categories) */
+  --lw-nav-bg: var(--lw-bg-app);
+  --lw-nav-fg: var(--lw-fg-primary);
+  --lw-nav-section-fg: var(--lw-fg-secondary);
+  --lw-nav-section-size: var(--lw-font-size-small);
+  --lw-nav-icon: var(--lw-fg-secondary);
+  --lw-nav-icon-selected: var(--lw-fg-brand);
+  --lw-nav-item-radius: var(--lw-radius-lg);
+  --lw-nav-item-extra-height: 4px;
+  --lw-nav-item-hover: var(--lw-bg-hover-app);
+  --lw-nav-item-selected: var(--lw-bg-selected-nav);
+  --lw-nav-indicator: var(--lw-brand-indicator);
+  --lw-nav-count: var(--lw-fg-brand-strong);
+  --lw-nav-count-muted: var(--lw-fg-tertiary);
+  --lw-nav-count-size: var(--lw-font-size-small);
+
+  /* List header (folder title and count above the message list) and group
+     headers ("Today", "Yesterday") inside it */
+  --lw-list-header-meta: var(--lw-fg-tertiary);
+  --lw-list-header-size: var(--lw-font-size-small);
+
+  /* List rows (messages, contacts): inset, rounded, no dividers; unread rows
+     carry a brand pill on the start edge and a brand subject */
+  --lw-row-bg: var(--lw-bg-card);
+  --lw-row-fg: var(--lw-fg-primary);
+  --lw-row-fg-secondary: var(--lw-fg-secondary);
+  --lw-row-meta: var(--lw-fg-tertiary);
+  --lw-row-meta-size: var(--lw-font-size-caption);
+  --lw-row-sender-size: var(--lw-font-size-body-large);
+  --lw-row-hover: var(--lw-bg-hover);
+  --lw-row-selected: var(--lw-bg-selected);
+  --lw-row-radius: var(--lw-radius-xl);
+  --lw-row-inset: var(--lw-space-6);
+  --lw-row-unread-indicator: var(--lw-brand-indicator);
+  --lw-row-unread-meta: var(--lw-fg-brand);
+  --lw-row-unread-subject: var(--lw-fg-brand);
+  --lw-row-flagged: var(--lw-bg-flagged);
+
+  /* Avatars */
+  --lw-avatar-size-large: 40px;
+  --lw-avatar-bg: var(--lw-cool);
+  --lw-avatar-fg: var(--lw-cool-fg);
+
+  /* Buttons */
+  --lw-button-height: 34px;
+  --lw-button-radius: var(--lw-radius-lg);
+  --lw-button-bg: var(--lw-bg-card);
+  --lw-button-fg: var(--lw-fg-primary);
+  --lw-button-border: var(--lw-stroke-default);
+  --lw-button-hover: var(--lw-bg-hover);
+  --lw-button-pressed: var(--lw-bg-pressed);
+  --lw-button-primary-bg: var(--lw-brand-fill);
+  --lw-button-primary-hover: var(--lw-brand-fill-hover);
+  --lw-button-primary-pressed: var(--lw-brand-fill-pressed);
+  --lw-button-primary-fg: var(--lw-fg-on-brand);
+  --lw-icon-button-size: 32px;
+  --lw-icon-button-fg: var(--lw-fg-secondary);
+  --lw-icon-button-hover: var(--lw-bg-hover);
+
+  /* Message bars (notifications above a message, in the compose window and
+     elsewhere): tinted by intent with a hairline stroke and an intent-coloured
+     icon */
+  --lw-messagebar-radius: var(--lw-radius-md);
+  --lw-messagebar-fg: var(--lw-fg-primary);
+  --lw-messagebar-gap: var(--lw-space-8);
+  --lw-messagebar-info-bg: var(--lw-status-neutral-bg);
+  --lw-messagebar-info-stroke: var(--lw-status-neutral-stroke);
+  --lw-messagebar-info-icon: var(--lw-status-neutral-fg);
+  --lw-messagebar-warning-bg: var(--lw-status-warning-bg);
+  --lw-messagebar-warning-stroke: var(--lw-status-warning-stroke);
+  --lw-messagebar-warning-icon: var(--lw-status-warning-fg);
+  --lw-messagebar-error-bg: var(--lw-status-danger-bg);
+  --lw-messagebar-error-stroke: var(--lw-status-danger-stroke);
+  --lw-messagebar-error-icon: var(--lw-status-danger-fg);
+  --lw-messagebar-success-bg: var(--lw-status-success-bg);
+  --lw-messagebar-success-stroke: var(--lw-status-success-stroke);
+  --lw-messagebar-success-icon: var(--lw-status-success-fg);
+
+  /* Text inputs */
+  --lw-input-height: 32px;
+  --lw-input-radius: var(--lw-radius-md);
+  --lw-input-size: var(--lw-font-size-body-large);
+  --lw-input-bg: var(--lw-bg-card);
+  --lw-input-fg: var(--lw-fg-primary);
+  --lw-input-border: var(--lw-stroke-default);
+  --lw-input-underline: var(--lw-stroke-subtle);
+  --lw-input-focus: var(--lw-brand-indicator);
+  --lw-chip-bg: var(--lw-cool);
+  --lw-chip-fg: var(--lw-fg-primary);
+
+  /* Toggle chips (quick filter, search filters): outlined pills that take a
+     brand tint and outline while on */
+  --lw-toggle-radius: var(--lw-radius-circle);
+  --lw-toggle-bg: var(--lw-bg-card);
+  --lw-toggle-fg: var(--lw-fg-primary);
+  --lw-toggle-border: var(--lw-stroke-default);
+  --lw-toggle-hover: var(--lw-bg-hover);
+  --lw-toggle-on-bg: var(--lw-brand-soft);
+  --lw-toggle-on-fg: var(--lw-fg-brand-strong);
+  --lw-toggle-on-border: var(--lw-brand-indicator);
+  --lw-toggle-count: var(--lw-fg-tertiary);
+
+  /* Search results: matched words in an excerpt */
+  --lw-search-match-bg: var(--lw-brand-soft);
+  --lw-search-match-fg: var(--lw-fg-brand-strong);
+
+  /* Free/busy grid (attendees dialog): the event's time span over the grid,
+     translucent so the busy times below stay visible */
+  --lw-freebusy-event-bg: color-mix(in srgb, var(--lw-brand-fill) 18%, transparent);
+  --lw-freebusy-event-stroke: var(--lw-brand-indicator);
+  /* Forms (event dialog, event summary): quiet labels beside the fields,
+     sections separated by space and a hairline instead of grooves */
+  --lw-form-label-fg: var(--lw-fg-secondary);
+  --lw-form-section-fg: var(--lw-fg-primary);
+  --lw-form-section-size: var(--lw-font-size-body-large);
+  --lw-form-gap: var(--lw-space-8);
+  --lw-form-padding: var(--lw-space-20);
+
+  /* Tabs: pills, the active one raised like a card */
+  --lw-tab-fg: var(--lw-fg-secondary);
+  --lw-tab-active-fg: var(--lw-fg-primary);
+  --lw-tab-hover: var(--lw-bg-hover-app);
+  --lw-tab-active-bg: var(--lw-bg-card);
+  --lw-tab-active-shadow: var(--lw-elevation-1);
+  --lw-tab-indicator: var(--lw-brand-indicator);
+  --lw-tab-radius: var(--lw-radius-xl);
+
+  /* App rail (spaces toolbar) */
+  --lw-rail-bg: var(--lw-bg-app);
+  --lw-rail-fg: var(--lw-fg-secondary);
+  --lw-rail-hover: var(--lw-bg-hover-app);
+  --lw-rail-active-bg: var(--lw-brand-soft);
+  --lw-rail-active-fg: var(--lw-fg-brand);
+  --lw-rail-indicator: var(--lw-brand-indicator);
+  --lw-rail-item-radius: var(--lw-radius-xl);
+
+  /* Menus and popups */
+  --lw-menu-bg: var(--lw-bg-raised);
+  --lw-menu-fg: var(--lw-fg-primary);
+  --lw-menu-border: var(--lw-stroke-subtle);
+  --lw-menu-radius: var(--lw-radius-xl);
+  --lw-menu-item-radius: var(--lw-radius-md);
+  --lw-menu-item-hover: var(--lw-bg-hover);
+  --lw-menu-item-pressed: var(--lw-bg-pressed);
+  --lw-popup-shadow: 0 0 0 1px var(--lw-outline-card), 0 4px 16px var(--lw-shadow-ambient);
+
+  /* Calendar */
+  --lw-calendar-weekend: var(--lw-bg-card-subtle);
+  --lw-calendar-today: var(--lw-brand-soft);
+  --lw-calendar-today-label: var(--lw-brand-fill);
+  --lw-calendar-today-label-fg: var(--lw-fg-on-brand);
+  --lw-calendar-selected: var(--lw-brand-soft);
+  --lw-calendar-selected-fg: var(--lw-fg-brand);
+}

@@ -1,0 +1,33 @@
+/* Leeward adapter: search fields (global search, quick filter, address book)
+ *
+ * Magnifier on the start edge. The field lives in the
+ * shadow root of <search-bar>/<global-search-bar>. Only the userChrome build
+ * reaches it: user-origin sheets apply inside shadow trees, author sheets (the
+ * theme build) do not, so with the theme the icon simply stays at the end.
+ *
+ * Sides are swapped through Thunderbird's own variables: --search-buttons-padding
+ * is the space reserved for the button (and equals --search-padding where the
+ * button is hidden, e.g. in the quick filter bar), so no empty gap appears.
+ *
+ * Thunderbird sources: searchBarTemplate in mail/base/content/messenger.xhtml
+ * (form > input, div, #search-button), mail/themes/shared/mail/search-bar.css.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  form:has(> #search-button) > input {
+    padding-inline: var(--search-buttons-padding) var(--search-padding) !important;
+  }
+
+  form:has(> #search-button) > #search-button {
+    inset-inline-start: 0 !important;
+    inset-inline-end: auto !important;
+  }
+
+  form:has(> #search-button) > div {
+    inset-inline-start: calc(var(--search-buttons-padding) + 2px) !important;
+    inset-inline-end: var(--search-padding) !important;
+  }
+}

@@ -1,0 +1,491 @@
+/* Leeward adapter: event and task windows (the summary a double click
+ * opens, and the dialog to create or edit an item)
+ *
+ * Both windows sit on the app background with the content as a card, like
+ * the compose window. Edit dialog: a quiet menu bar, a flat toolbar with
+ * "Save and close" as the primary button, the form in a frame as a card with
+ * the labels in a quieter tone, hairlines instead of grooves, a large title
+ * field and underlined tabs (description, attachments, attendees).
+ * Summary: the title large on top, the details as a two-column list with
+ * quiet labels, sections (attendees, description) with plain headings
+ * instead of grooved captions, the attendees without a list box.
+ * The description itself is a content frame (about:blank), which keeps
+ * Gecko's own colours and font; it gets a rounded outline.
+ *
+ * In a tab (calendar.item.editInTab) the frame lives in the main window and
+ * only the form rules apply.
+ * Reminders: the list of due items on a card, rows like the message list
+ * with a tinted selection instead of the system's selection colour.
+ * Attendees (free/busy): the list and the grid on one card with quiet lines,
+ * the event's time span in the brand tint instead of pink.
+ *
+ * Thunderbird sources: calendar/base/content/dialogs/calendar-event-dialog.xhtml
+ * (#calendar-event-window, #event-toolbox, #event-menubar, #event-toolbar,
+ * #button-saveandclose, #status-bar; calendar-item-panel.js names the dialog
+ * #calendar-event-dialog / #calendar-task-dialog and adds
+ * #calendar-item-panel-iframe),
+ * calendar/base/content/item-editing/calendar-item-iframe.xhtml
+ * (#calendar-event-dialog-inner, #event-grid, #item-title, .separator,
+ * #event-grid-tabbox, #event-grid-tabs, #event-grid-tabpanels, #FormatToolbar,
+ * #item-description, #notify-options; calendar-item-iframe.js renames the
+ * root #calendar-task-dialog-inner for tasks),
+ * calendar/base/content/dialogs/calendar-summary-dialog.xhtml
+ * (#calendar-summary-dialog, #summary-toolbox, #summary-toolbar,
+ * #calendar-item-summary, #calendar-summary-dialog-custom-button-footer;
+ * calendar-summary-dialog.js names the dialog #calendar-event-summary-dialog /
+ * #calendar-task-summary-dialog), calendar/base/content/widgets/
+ * calendar-item-summary.js (.item-summary-box, .calendar-caption,
+ * .calendar-summary-table, .item-title, .item-attendees-list-container,
+ * .item-summary-splitter, .item-description), calendar/base/modules/utils/
+ * calInvitationUtils.sys.mjs (.attendee-label, .attendee-name),
+ * calendar/base/content/dialogs/calendar-alarm-dialog.xhtml
+ * (#calendar-alarm-dialog, #alarm-richlist, #alarm-actionbar),
+ * calendar/base/content/widgets/calendar-alarm-widget.js
+ * (.alarm-title-label, .alarm-date-label, .alarm-relative-date-label,
+ * .alarm-details-label, .alarm-calendar-image),
+ * calendar/base/content/dialogs/calendar-event-dialog-attendees.xhtml
+ * (#calendar-event-dialog-attendees-v2, #outer, #attendee-list,
+ * #day-header-outer, #freebusy-grid, #event-bar-top, #event-bar-bottom).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  /* ----- Edit dialog: the window ----- */
+
+  :root#calendar-event-window,
+  :root#calendar-event-window > body,
+  :is(#calendar-event-dialog, #calendar-task-dialog) {
+    background-color: var(--lw-bg-app) !important;
+    background-image: none !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  :is(#calendar-event-dialog, #calendar-task-dialog) #event-toolbox,
+  :is(#calendar-event-dialog, #calendar-task-dialog) #event-toolbox > toolbar {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #event-menubar > menu {
+    padding: var(--lw-space-4) var(--lw-space-10) !important;
+    border-radius: var(--lw-radius-lg) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #event-menubar > menu:is(:hover, [open], [_moz-menuactive]) {
+    background-color: var(--lw-bg-hover-app) !important;
+  }
+
+  #event-toolbar {
+    padding: var(--lw-space-4) var(--lw-space-8) !important;
+    gap: var(--lw-space-4) !important;
+  }
+
+  #event-toolbar > toolbarbutton {
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--lw-button-radius) !important;
+    box-shadow: none !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #event-toolbar > toolbarbutton:not([disabled]):hover {
+    background-color: var(--lw-bg-hover-app) !important;
+  }
+
+  #event-toolbar > toolbarbutton:not([disabled]):hover:active,
+  #event-toolbar > toolbarbutton:is([open], [checked]) {
+    background-color: var(--lw-bg-pressed) !important;
+  }
+
+  /* Save and close: the primary action */
+  #event-toolbar > #button-saveandclose {
+    background-color: var(--lw-button-primary-bg) !important;
+    border-color: var(--lw-button-primary-bg) !important;
+    color: var(--lw-button-primary-fg) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    margin-inline-end: var(--lw-space-8) !important;
+  }
+
+  #event-toolbar > #button-saveandclose:not([disabled]):hover {
+    background-color: var(--lw-button-primary-hover) !important;
+  }
+
+  #event-toolbar > #button-saveandclose:not([disabled]):hover:active {
+    background-color: var(--lw-button-primary-pressed) !important;
+  }
+
+  #event-toolbar > #button-saveandclose[disabled] {
+    opacity: 0.5 !important;
+  }
+
+  /* The form as a card */
+  :is(#calendar-event-dialog, #calendar-task-dialog) > #calendar-item-panel-iframe {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: var(--lw-space-4) var(--lw-pane-gap) 0 !important;
+  }
+
+  :is(#calendar-event-dialog, #calendar-task-dialog) > #status-bar {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--lw-fg-secondary) !important;
+    font-size: var(--lw-font-size-small) !important;
+    padding: var(--lw-space-4) var(--lw-space-12) !important;
+  }
+
+  /* ----- Edit dialog: the form ----- */
+
+  :root:is(#calendar-event-dialog-inner, #calendar-task-dialog-inner),
+  :root:is(#calendar-event-dialog-inner, #calendar-task-dialog-inner) > body {
+    background-color: var(--lw-pane-bg) !important;
+    background-image: none !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #event-grid {
+    padding: var(--lw-space-8) var(--lw-form-padding) 0 !important;
+  }
+
+  #event-grid > tr > :is(td, th) {
+    padding-block: var(--lw-space-4) !important;
+  }
+
+  #event-grid > tr > th {
+    color: var(--lw-form-label-fg) !important;
+    padding-inline-end: var(--lw-space-16) !important;
+    vertical-align: middle !important;
+  }
+
+  #event-grid :is(input, textarea) {
+    border-radius: var(--lw-input-radius) !important;
+  }
+
+  /* The title as the heading of the form */
+  #event-grid #item-title {
+    font-size: var(--lw-font-size-body-large) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    min-block-size: var(--lw-input-height) !important;
+  }
+
+  /* Hairlines between the groups. No extra room around them: the
+     description below is a frame with a fixed minimum height, and the form
+     has to fit the window's default size. */
+  #event-grid > tr.separator > td {
+    border-block-end: 1px solid var(--lw-divider) !important;
+  }
+
+  #event-grid-tab-vbox {
+    padding-inline: var(--lw-form-padding) !important;
+  }
+
+  /* Tabs underlined, the selected one in the brand colour */
+  #event-grid-tabs {
+    border-block-end: 1px solid var(--lw-divider) !important;
+    gap: var(--lw-space-4) !important;
+  }
+
+  #event-grid-tabs > tab {
+    appearance: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: var(--lw-radius-md) var(--lw-radius-md) 0 0 !important;
+    box-shadow: none !important;
+    color: var(--lw-tab-fg) !important;
+    margin: 0 !important;
+    padding: var(--lw-space-6) var(--lw-space-10) !important;
+  }
+
+  #event-grid-tabs > tab:hover {
+    background-color: var(--lw-bg-hover) !important;
+  }
+
+  #event-grid-tabs > tab[selected] {
+    color: var(--lw-tab-active-fg) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    box-shadow: inset 0 -2px 0 var(--lw-tab-indicator) !important;
+  }
+
+  #event-grid-tabpanels {
+    appearance: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: inherit !important;
+    padding: 0 !important;
+  }
+
+  #event-grid-tabpanels #FormatToolbox,
+  #event-grid-tabpanels #FormatToolbar {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #event-grid-tabpanels #FormatToolbar toolbarbutton:hover {
+    background-color: var(--lw-icon-button-hover) !important;
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  #event-grid-tabpanels #item-description,
+  #event-grid-tabpanels #attachment-link,
+  #event-grid-tabpanels .item-attendees-list-container {
+    border: 1px solid var(--lw-input-border) !important;
+    border-radius: var(--lw-input-radius) !important;
+  }
+
+  #event-grid-tabbox #notify-options {
+    padding: var(--lw-space-8) 0 0 !important;
+    gap: var(--lw-space-12) !important;
+  }
+
+  /* ----- Summary (double click on an event) ----- */
+
+  :root#calendar-summary-dialog,
+  :root#calendar-summary-dialog > body,
+  :is(#calendar-event-summary-dialog, #calendar-task-summary-dialog) {
+    background-color: var(--lw-bg-app) !important;
+    background-image: none !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  :is(#calendar-event-summary-dialog, #calendar-task-summary-dialog) :is(#summary-toolbox, #summary-toolbar) {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #summary-toolbar > toolbarbutton {
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  #summary-toolbar > toolbarbutton:not([disabled]):hover {
+    background-color: var(--lw-bg-hover-app) !important;
+  }
+
+  :is(#calendar-event-summary-dialog, #calendar-task-summary-dialog) > #calendar-item-summary {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+    padding: var(--lw-form-padding) !important;
+    overflow: auto !important;
+  }
+
+  #calendar-summary-dialog-custom-button-footer {
+    margin: var(--lw-space-12) var(--lw-pane-gap) !important;
+  }
+
+  #calendar-item-summary .item-summary-box {
+    gap: var(--lw-space-4) !important;
+  }
+
+  /* The first caption ("General") says nothing the large title does not. */
+  #calendar-item-summary .item-summary-box > .calendar-caption:first-child {
+    display: none !important;
+  }
+
+  /* Section headings without grooves */
+  #calendar-item-summary .calendar-caption {
+    margin-block: var(--lw-space-16) var(--lw-space-6) !important;
+  }
+
+  #calendar-item-summary .calendar-caption > .header {
+    color: var(--lw-form-section-fg) !important;
+    font-size: var(--lw-form-section-size) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    margin: 0 !important;
+  }
+
+  #calendar-item-summary .calendar-caption > separator.groove {
+    visibility: hidden !important;
+  }
+
+  #calendar-item-summary .default-spacer {
+    display: none !important;
+  }
+
+  /* Details: two columns, quiet labels at the start edge, the title on top
+     across both. Rows Thunderbird hides keep their hidden attribute. */
+  #calendar-item-summary .calendar-summary-table {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    column-gap: var(--lw-space-20) !important;
+    row-gap: var(--lw-form-gap) !important;
+    inline-size: 100% !important;
+  }
+
+  #calendar-item-summary .calendar-summary-table > tr:not([hidden]) {
+    display: contents !important;
+  }
+
+  #calendar-item-summary .calendar-summary-table > separator {
+    display: none !important;
+  }
+
+  #calendar-item-summary .calendar-summary-table > tr > :is(th, td) {
+    padding: 0 !important;
+    max-inline-size: none !important;
+    inline-size: auto !important;
+  }
+
+  #calendar-item-summary .calendar-summary-table > tr > th {
+    color: var(--lw-form-label-fg) !important;
+    text-align: start !important;
+  }
+
+  #calendar-item-summary .calendar-summary-table > tr:has(> .item-title) > th {
+    display: none !important;
+  }
+
+  #calendar-item-summary .calendar-summary-table .item-title {
+    grid-column: 1 / -1 !important;
+    font-family: var(--lw-title-font) !important;
+    font-size: var(--lw-subject-size) !important;
+    font-weight: var(--lw-subject-weight) !important;
+    line-height: var(--lw-subject-line-height) !important;
+    color: var(--lw-fg-primary) !important;
+    margin-block-end: var(--lw-space-8) !important;
+  }
+
+  /* Attendees: a plain list instead of a list box */
+  #calendar-item-summary .item-attendees,
+  #calendar-item-summary .item-attendees-list-container {
+    block-size: auto !important;
+  }
+
+  #calendar-item-summary .item-attendees-list-container {
+    appearance: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    max-block-size: 12em !important;
+  }
+
+  #calendar-item-summary .attendee-label {
+    align-items: center !important;
+    gap: var(--lw-space-6) !important;
+    border-radius: var(--lw-radius-md) !important;
+    padding: var(--lw-space-4) var(--lw-space-6) !important;
+    margin-inline-start: calc(-1 * var(--lw-space-6)) !important;
+    outline: none !important;
+  }
+
+  #calendar-item-summary .attendee-label:hover {
+    background-color: var(--lw-row-hover) !important;
+  }
+
+  /* Thunderbird fills a focused attendee with the selection colour; the
+     organizer has focus as soon as the window opens. A ring for keyboard
+     focus instead. */
+  #calendar-item-summary .attendee-label:focus {
+    background-color: transparent !important;
+    color: inherit !important;
+  }
+
+  #calendar-item-summary .attendee-label:focus-visible {
+    outline: 2px solid var(--lw-stroke-focus) !important;
+    outline-offset: -2px !important;
+  }
+
+  #calendar-item-summary .attendee-name {
+    margin: 0 !important;
+  }
+
+  /* Splitters between the sections as hairlines */
+  #calendar-item-summary .item-summary-splitter {
+    border-block-end: 1px solid var(--lw-divider) !important;
+    margin: var(--lw-space-8) 0 !important;
+  }
+
+  #calendar-item-summary .item-description {
+    border: 1px solid var(--lw-stroke-subtle) !important;
+    border-radius: var(--lw-input-radius) !important;
+  }
+
+  /* ----- Reminders ----- */
+
+  :root#calendar-alarm-dialog,
+  :root#calendar-alarm-dialog > body {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-richlist {
+    background-color: var(--lw-pane-bg) !important;
+    border: none !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: var(--lw-pane-gap) var(--lw-pane-gap) var(--lw-space-8) !important;
+    padding: var(--lw-space-4) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-richlist > richlistitem {
+    border: none !important;
+    border-radius: var(--lw-row-radius) !important;
+    color: var(--lw-row-fg) !important;
+    padding: var(--lw-space-8) var(--lw-space-12) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-richlist > richlistitem:hover {
+    background-color: var(--lw-row-hover) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-richlist > richlistitem[selected] {
+    background-color: var(--lw-row-selected) !important;
+    color: var(--lw-row-fg) !important;
+    padding: var(--lw-space-4) var(--lw-space-8) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-richlist .alarm-title-label {
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-richlist :is(.alarm-date-label, .alarm-relative-date-label) {
+    color: var(--lw-row-meta) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-richlist .alarm-details-label {
+    color: var(--lw-fg-brand) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-richlist .alarm-calendar-image {
+    fill: var(--lw-fg-brand) !important;
+  }
+
+  #calendar-alarm-dialog #alarm-actionbar {
+    margin: 0 var(--lw-pane-gap) var(--lw-pane-gap) !important;
+  }
+
+  /* ----- Attendees and free/busy ----- */
+
+  :root#calendar-event-dialog-attendees-v2,
+  :root#calendar-event-dialog-attendees-v2 > body,
+  #calendar-event-dialog-attendees-v2 > body > dialog {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #calendar-event-dialog-attendees-v2 #outer {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    padding: var(--lw-space-8) !important;
+  }
+
+  #calendar-event-dialog-attendees-v2 :is(#attendee-list, #day-header-outer, #freebusy-grid) {
+    background-color: var(--lw-pane-bg) !important;
+    border-color: var(--lw-stroke-subtle) !important;
+  }
+
+  #calendar-event-dialog-attendees-v2 :is(#event-bar-top, #event-bar-bottom) {
+    background-color: var(--lw-freebusy-event-bg) !important;
+    border-color: var(--lw-freebusy-event-stroke) !important;
+  }
+}

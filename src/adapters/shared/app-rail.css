@@ -1,0 +1,50 @@
+/* Leeward adapter: app rail (spaces toolbar in messenger.xhtml)
+ *
+ * Grey rail below the app bar; the active space gets the brand colour and an
+ * indicator on the window edge.
+ *
+ * Thunderbird sources: mail/base/content/spacesToolbar.inc.xhtml,
+ * mail/themes/shared/mail/spacesToolbar.css (--spaces-padding).
+ * Coupled with: window.css. The rail only moves down when the full-width app
+ * bar from window.css is present (structure guard via :has()).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #messengerWindow .spaces-toolbar {
+    background-color: var(--lw-rail-bg) !important;
+    background-image: none !important;
+    border-inline-end: none !important;
+  }
+
+  #messengerWindow:has(.spaces-toolbar:not([hidden]) ~ #navigation-toolbox #unifiedToolbarContainer) .spaces-toolbar {
+    inset-block-start: var(--lw-appbar-height) !important;
+  }
+
+  #messengerWindow .spaces-toolbar-button {
+    border-radius: var(--lw-rail-item-radius) !important;
+    overflow: visible !important;
+  }
+
+  #messengerWindow .spaces-toolbar-button.current,
+  #messengerWindow .spaces-toolbar-button.current:hover {
+    background-color: var(--lw-rail-active-bg) !important;
+    color: var(--lw-rail-active-fg) !important;
+  }
+
+  #messengerWindow .spaces-toolbar-button:hover:not(.current) {
+    background-color: var(--lw-rail-hover) !important;
+  }
+
+  #messengerWindow .spaces-toolbar-button.current::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline-start: calc(-1 * var(--spaces-padding, 7px)) !important;
+    inset-block: 20% !important;
+    inline-size: var(--lw-indicator-width) !important;
+    border-radius: 0 var(--lw-indicator-radius) var(--lw-indicator-radius) 0 !important;
+    background-color: var(--lw-rail-indicator) !important;
+  }
+}

@@ -1,0 +1,270 @@
+/* Leeward adapter: message list (about:3pane, card and table view)
+ *
+ * Rows are inset, rounded surfaces without divider lines; hover and selection
+ * tint the whole row. Unread rows carry a straight brand pill on the start
+ * edge (inset from the rounded corners), a semibold sender and a semibold brand
+ * subject and time. Read subjects are one step quieter
+ * than the sender. Star and menu only appear on hover (the star stays while
+ * set). Grouped views ("Today", "Yesterday") get quiet section headers.
+ * Row colours come from bridge/shared.css (--tree-card-*).
+ *
+ * Row heights are computed in JavaScript (about3Pane.js, densityChange) from
+ * font size, density and the number of card rows, including the cell's block
+ * padding (--card-container-padding-block). Never add vertical padding or
+ * margins beyond that variable, or rows overlap. Use Thunderbird's density.
+ *
+ * The first card column is selected by class (161+) and by position (153), so
+ * the same rule works in both.
+ *
+ * Thunderbird sources: mail/base/content/about3Pane.xhtml (#threadPane,
+ * #threadPaneHeaderBar, #threadPaneFolderName, #threadPaneFolderCountContainer,
+ * #quick-filter-bar, #threadTree,
+ * threadPaneCardTemplate), mail/themes/shared/mail/threadPane.css,
+ * threadCard.css, tree-listbox.css (also the table view's header: thead and
+ * th of the tree view, .tree-table-cell-container).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #threadPane > tree-view,
+  #threadTree {
+    background-color: var(--lw-row-bg) !important;
+  }
+
+  /* Header: large folder title, quiet count, borderless toolbar */
+  #threadPaneHeaderBar {
+    background-color: var(--lw-pane-bg) !important;
+    border-block-end: none !important;
+    padding-block: var(--lw-space-8) var(--lw-space-4) !important;
+    padding-inline: var(--lw-space-16) var(--lw-space-8) !important;
+  }
+
+  #threadPaneFolderName {
+    font-family: var(--lw-title-font) !important;
+    font-size: var(--lw-title-size) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #threadPaneHeaderBar .thread-pane-count-info {
+    color: var(--lw-list-header-meta) !important;
+    font-size: var(--lw-list-header-size) !important;
+  }
+
+  /* In a narrow list the count gives way first (with an ellipsis), so the
+     larger folder name stays readable; Thunderbird shrinks the name first.
+     The name keeps its width up to the whole header (a long one still ends
+     in an ellipsis): even a fraction of a pixel less would cut it. */
+  #threadPaneHeaderBar #threadPaneFolderName {
+    flex-shrink: 0 !important;
+    max-inline-size: 100% !important;
+  }
+
+  #threadPaneHeaderBar #threadPaneFolderCountContainer {
+    min-inline-size: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  #threadPaneHeaderBar :is(.button, button) {
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  #quick-filter-bar {
+    background-color: var(--lw-pane-bg) !important;
+    border-block-end: none !important;
+    padding-block: 0 var(--lw-space-4) !important;
+    padding-inline: var(--lw-space-8) !important;
+  }
+
+  /* Toggles (quick filter and its button in the header): Thunderbird marks
+     a pressed toggle with a small lamp on the start edge and reserves room for
+     it; here the whole button takes the brand tint instead. */
+  #threadPane .button.check-button {
+    --button-pressed-indicator-padding: 0px !important;
+  }
+
+  #threadPane .button.check-button::before {
+    display: none !important;
+  }
+
+  #threadPane .button.check-button:not(.icon-button) {
+    padding-inline: var(--lw-space-12) !important;
+  }
+
+  #threadPane .button.check-button[aria-pressed="true"] {
+    background-color: var(--lw-toggle-on-bg) !important;
+    border-color: var(--lw-toggle-on-border) !important;
+    color: var(--lw-toggle-on-fg) !important;
+  }
+
+  /* In the quick filter every toggle is a chip of its own: the joined button
+     groups (Unread ... Attachment; Sender, Recipients, Subject, Body) come
+     apart into pills with a gap. Tag buttons keep their tag colours. */
+  #quick-filter-bar .button-group {
+    border: none !important;
+    background-color: transparent !important;
+    gap: var(--lw-space-6) !important;
+    flex-wrap: wrap !important;
+  }
+
+  #quick-filter-bar .button.check-button {
+    border: 1px solid var(--lw-toggle-border) !important;
+    border-radius: var(--lw-toggle-radius) !important;
+    background-color: var(--lw-toggle-bg) !important;
+    color: var(--lw-toggle-fg) !important;
+  }
+
+  #quick-filter-bar .button.check-button:hover {
+    background-color: var(--lw-toggle-hover) !important;
+  }
+
+  #quick-filter-bar .button.check-button[aria-pressed="true"] {
+    background-color: var(--lw-toggle-on-bg) !important;
+    border-color: var(--lw-toggle-on-border) !important;
+    color: var(--lw-toggle-on-fg) !important;
+  }
+
+  #quick-filter-bar #qfb-qs-label {
+    color: var(--lw-fg-secondary) !important;
+    font-size: var(--lw-font-size-small) !important;
+    margin-inline-end: var(--lw-space-4) !important;
+  }
+
+  /* Table view (and the results of Search Messages): the column header on
+     the card colour instead of a grey band, quiet labels, a hairline below,
+     and the lines between the columns only while the pointer is on the
+     header (they are the handles to resize). */
+  #threadTree th[is="tree-view-table-header-cell"] {
+    background-color: var(--lw-pane-bg) !important;
+  }
+
+  #threadTree th[is="tree-view-table-header-cell"] .tree-table-cell-container button {
+    color: var(--lw-fg-secondary) !important;
+  }
+
+  #threadTree thead[is="tree-view-table-header"]::after {
+    border-block-end-color: var(--lw-divider) !important;
+  }
+
+  #threadTree thead[is="tree-view-table-header"]:not(:hover) hr[is="pane-splitter"] {
+    border-inline-end-color: transparent !important;
+  }
+
+  /* Rows: inset rounded surfaces */
+  #threadTree[rows="thread-card"] {
+    padding-block: 0 var(--lw-space-8) !important;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout > td {
+    padding-block: var(--card-container-padding-block, 2px) !important;
+    padding-inline: var(--lw-row-inset) !important;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout > td > .card-container {
+    border: none !important;
+    border-radius: var(--lw-row-radius) !important;
+    padding-inline-end: var(--lw-space-12) !important;
+    color: var(--lw-row-fg) !important;
+  }
+
+  #threadTree .card-container > :is(.read-status-column, .thread-card-column:first-child) {
+    inline-size: var(--lw-space-16) !important;
+  }
+
+  #threadTree .card-container .read-status {
+    display: none !important;
+  }
+
+  #threadTree .card-container .sender {
+    font-size: var(--lw-row-sender-size) !important;
+    font-weight: var(--lw-weight-regular) !important;
+    color: var(--lw-row-fg) !important;
+    padding-inline-start: 0 !important;
+  }
+
+  #threadTree .card-container .subject {
+    font-weight: var(--lw-weight-regular) !important;
+    color: var(--lw-row-fg-secondary) !important;
+  }
+
+  #threadTree .card-container .date {
+    color: var(--lw-row-meta) !important;
+    opacity: 1 !important;
+    font-size: var(--lw-row-meta-size) !important;
+  }
+
+  #threadTree .card-container .thread-card-subject-container {
+    padding-inline-start: 0 !important;
+  }
+
+  /* Rows without replies have an empty twisty column; drop its gap so the
+     subject lines up with the sender. */
+  #threadTree .card-layout:not(.children) .thread-card-dynamic-row {
+    column-gap: 0 !important;
+  }
+
+  /* Unread: brand bar on the start edge, semibold text, brand subject and time */
+  /* A straight pill (not an inset shadow, which would bend with the corners). */
+  #threadTree .card-layout[data-properties~="unread"]:not([data-properties~="dummy"]) > td > .card-container::before {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline-start: 0 !important;
+    inset-block: 18% !important;
+    inline-size: var(--lw-indicator-width) !important;
+    border-radius: var(--lw-indicator-radius) !important;
+    background-color: var(--lw-row-unread-indicator) !important;
+    z-index: 1 !important;
+  }
+
+  #threadTree .card-layout[data-properties~="unread"] .card-container .sender {
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-row-fg) !important;
+  }
+
+  #threadTree .card-layout[data-properties~="unread"] .card-container .subject {
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-row-unread-subject) !important;
+  }
+
+  #threadTree .card-layout[data-properties~="unread"] .card-container .date {
+    color: var(--lw-row-unread-meta) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  /* Flagged rows get a warm tint */
+  #threadTree .card-layout[data-properties~="flagged"]:not(.selected, :hover) {
+    --tree-card-background: var(--lw-row-flagged) !important;
+  }
+
+  /* Star and menu only on hover (and the star while flagged) */
+  #threadTree .card-layout:not(:hover) .tree-button-more,
+  #threadTree .card-layout:not(:hover, [data-properties~="flagged"]) .button-star {
+    visibility: hidden !important;
+  }
+
+  /* Group headers ("Today", "Yesterday", ...) in grouped views: section
+     labels on the list background, no card, count in the quiet tone. */
+  #threadTree .card-layout[data-properties~="dummy"] > td > .card-container {
+    --tree-card-background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #threadTree .card-layout[data-properties~="dummy"]:is(:hover, .selected, .current) > td > .card-container {
+    --tree-card-background: var(--lw-row-hover) !important;
+  }
+
+  #threadTree .card-layout[data-properties~="dummy"] .subject {
+    font-size: var(--lw-list-header-size) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-row-fg) !important;
+  }
+
+  #threadTree .card-layout[data-properties~="dummy"] .sort-header-details {
+    color: var(--lw-list-header-meta) !important;
+    font-weight: var(--lw-weight-regular) !important;
+  }
+}

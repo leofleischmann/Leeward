@@ -1,0 +1,27 @@
+/* Leeward: your own look, made by the setup (or by you). Updates keep this
+ * file; removing Leeward removes it.
+ * leeward-look accent=#107c10 corners=soft */
+@-moz-document url-prefix("chrome://"), url-prefix("about:") {
+  :root {
+    --lw-brand-20: #0d260b !important;
+    --lw-brand-30: #10320f !important;
+    --lw-brand-40: #154013 !important;
+    --lw-brand-50: #164e14 !important;
+    --lw-brand-60: #175d15 !important;
+    --lw-brand-70: #116a10 !important;
+    --lw-brand-80: #0c7a0d !important;
+    --lw-brand-90: #2c9729 !important;
+    --lw-brand-100: #4bae47 !important;
+    --lw-brand-110: #67b962 !important;
+    --lw-brand-120: #7dc278 !important;
+    --lw-brand-130: #99cf94 !important;
+    --lw-brand-140: #b7dcb3 !important;
+    --lw-brand-150: #d1e8cf !important;
+    --lw-brand-160: #ecf5eb !important;
+    --lw-radius-sm: 2px !important;
+    --lw-radius-md: 3px !important;
+    --lw-radius-lg: 4px !important;
+    --lw-radius-xl: 5px !important;
+    --lw-radius-2xl: 8px !important;
+  }
+}

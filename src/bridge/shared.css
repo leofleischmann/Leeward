@@ -1,0 +1,172 @@
+/* Leeward – layer 3a: bridge to Thunderbird's own variables (all channels)
+ *
+ * The most update-stable way to restyle Thunderbird: instead of selecting
+ * elements, set the variables Thunderbird itself reads. When Thunderbird moves
+ * or rebuilds an element, it keeps reading these variables, so the design
+ * survives. Selectors live only in src/adapters/.
+ *
+ * Every variable listed here was checked against the Thunderbird sources of
+ * each supported major version (tests/static). Variables that only exist in
+ * some channels go to bridge/<channel>.css. Only semantic and component
+ * tokens are used here, never colour primitives (tools/csslint.py).
+ *
+ * !important is required: in userChrome.css these rules are user-origin and
+ * would otherwise lose against Thunderbird's author rules; in the theme build
+ * they must beat higher-specificity rules such as :root[lwtheme].
+ *
+ * High-contrast and forced-colours modes keep Thunderbird's own colours.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  :root {
+    /* Accent: Thunderbird uses these for selection, primary buttons, focus */
+    --selected-item-color: var(--lw-brand-fill) !important;
+    --selected-item-text-color: var(--lw-fg-on-brand) !important;
+    --focus-outline-color: var(--lw-stroke-focus) !important;
+    --toolbar-field-focus-border-color: var(--lw-stroke-focus) !important;
+
+    /* Layout tokens (mail/themes/shared/mail/layout.css) */
+    --layout-background-0: var(--lw-bg-card) !important;
+    --layout-background-1: var(--lw-bg-app) !important;
+    --layout-background-2: var(--lw-bg-sunken) !important;
+    --layout-background-3: var(--lw-bg-hover-app) !important;
+    --layout-background-4: var(--lw-bg-pressed) !important;
+    --layout-color-0: var(--lw-fg-primary) !important;
+    --layout-color-1: var(--lw-fg-primary) !important;
+    --layout-color-2: var(--lw-fg-secondary) !important;
+    --layout-color-3: var(--lw-fg-tertiary) !important;
+    --layout-border-0: var(--lw-stroke-subtle) !important;
+    --layout-border-1: var(--lw-stroke-default) !important;
+    --layout-border-2: var(--lw-stroke-strong) !important;
+
+    /* Design-system surfaces and text (mail/themes/shared/mail/colors.css) */
+    --color-surface-base: var(--lw-bg-card) !important;
+    --color-surface-subtle: var(--lw-bg-app) !important;
+    --color-surface-lower: var(--lw-bg-app) !important;
+    --color-surface-deep: var(--lw-bg-pressed) !important;
+    --color-surface-border: var(--lw-stroke-default) !important;
+    --color-surface-border-intense: var(--lw-stroke-strong) !important;
+    --color-text-base: var(--lw-fg-primary) !important;
+    --color-text-secondary: var(--lw-fg-secondary) !important;
+    --color-text-muted: var(--lw-fg-tertiary) !important;
+    --color-text-brand: var(--lw-fg-brand) !important;
+    --color-text-highlight: var(--lw-fg-brand) !important;
+    --color-primary-soft: var(--lw-brand-soft) !important;
+    --color-primary-default: var(--lw-brand-fill) !important;
+    --color-primary-hover: var(--lw-brand-fill-hover) !important;
+    --color-primary-pressed: var(--lw-brand-fill-pressed) !important;
+
+    /* Buttons (mail/themes/shared/mail/variables.css) */
+    --button-border-radius: var(--lw-button-radius) !important;
+    --button-background-color: var(--lw-button-bg) !important;
+    --button-hover-background-color: var(--lw-button-hover) !important;
+    --button-active-background-color: var(--lw-button-pressed) !important;
+    --button-border-color: var(--lw-button-border) !important;
+    --button-text-color: var(--lw-button-fg) !important;
+    --button-primary-background-color: var(--lw-button-primary-bg) !important;
+    --button-primary-hover-background-color: var(--lw-button-primary-hover) !important;
+    --button-primary-active-background-color: var(--lw-button-primary-pressed) !important;
+    --button-primary-text-color: var(--lw-button-primary-fg) !important;
+    --button-primary-border-color: var(--lw-button-primary-bg) !important;
+
+    /* Search fields (read inside the search-bar shadow root) */
+    --search-bar-background: var(--lw-input-bg) !important;
+    --search-bar-focus-background: var(--lw-input-bg) !important;
+    --search-bar-border-color: var(--lw-input-border) !important;
+    --search-bar-color: var(--lw-input-fg) !important;
+
+    /* Sidebars and trees */
+    --sidebar-background-color: var(--lw-nav-bg) !important;
+    --sidebar-text-color: var(--lw-nav-fg) !important;
+    --sidebar-border-color: var(--lw-stroke-subtle) !important;
+
+    /* Folder tree (mail/themes/shared/mail/list-container.css, about3Pane.css) */
+    --list-container-border: transparent !important;
+    --list-container-border-selected: transparent !important;
+    --list-container-border-selected-current: transparent !important;
+    --list-container-border-hover: transparent !important;
+    --list-container-border-selected-focused: transparent !important;
+    --list-container-border-selected-current-focused: transparent !important;
+    --list-container-background-hover: var(--lw-nav-item-hover) !important;
+    --list-container-background-selected: var(--lw-nav-item-selected) !important;
+    --list-container-background-selected-current: var(--lw-nav-item-selected) !important;
+    --list-container-background-selected-focused: var(--lw-nav-item-selected) !important;
+    --list-container-background-selected-current-focused: var(--lw-nav-item-selected) !important;
+    --new-folder-color: var(--lw-nav-count) !important;
+    /* The folder icon colours (--folder-color-*): option mono-folder-icons,
+       adapters/shared/folder-pane-mono.css. */
+
+    /* Message list cards (mail/themes/shared/mail/tree-listbox.css, threadCard.css) */
+    --tree-card-background: var(--lw-row-bg) !important;
+    --tree-card-border: transparent !important;
+    --tree-card-border-hover: transparent !important;
+    --tree-card-border-focus: transparent !important;
+    --tree-card-border-selected: transparent !important;
+    --tree-card-border-selected-unfocused: transparent !important;
+    --tree-card-background-current: var(--lw-row-hover) !important;
+    --tree-card-background-selected: var(--lw-row-selected) !important;
+    --tree-card-background-selected-current: var(--lw-row-selected) !important;
+    --tree-card-background-current-unfocused: var(--lw-row-bg) !important;
+    --tree-card-background-selected-unfocused: var(--lw-row-selected) !important;
+    --tree-card-background-selected-current-unfocused: var(--lw-row-selected) !important;
+    --new-subject-color: var(--lw-row-unread-subject) !important;
+    --tree-pane-background: var(--lw-row-bg) !important;
+    --tree-view-bg: var(--lw-row-bg) !important;
+    --tree-view-color: var(--lw-row-fg) !important;
+    --listbox-hover: var(--lw-row-hover) !important;
+    --listbox-selected-bg: var(--lw-row-selected) !important;
+    --listbox-focused-selected-bg: var(--lw-row-selected) !important;
+    --listbox-selected-color: var(--lw-row-fg) !important;
+
+    /* App rail (mail/themes/shared/mail/spacesToolbar.css) */
+    --spaces-bg-color: var(--lw-rail-bg) !important;
+    --spaces-bg-image: none !important;
+    --spaces-button-text-color: var(--lw-rail-fg) !important;
+    --spaces-button-active-bg-color: var(--lw-rail-active-bg) !important;
+    --spaces-button-active-text-color: var(--lw-rail-active-fg) !important;
+
+    /* Tabs */
+    --tabline-color: var(--lw-tab-indicator) !important;
+    --tabs-toolbar-background-color: transparent !important;
+    --tabs-toolbar-box-shadow: none !important;
+
+    /* Gecko's design tokens (toolkit design-system/tokens-*.css): the add-ons
+       manager, account settings, settings sub-dialogs and other dialogs are
+       built from them, so one mapping brings all of them in line. */
+    --background-color-canvas: var(--lw-bg-app) !important;
+    --background-color-box: var(--lw-bg-card) !important;
+    --text-color: var(--lw-fg-primary) !important;
+    --text-color-deemphasized: var(--lw-fg-secondary) !important;
+    --border-color: var(--lw-stroke-default) !important;
+    --border-color-interactive: var(--lw-stroke-default) !important;
+    --border-color-deemphasized: var(--lw-divider) !important;
+    --card-border-color: var(--lw-stroke-subtle) !important;
+    --icon-color: var(--lw-fg-secondary) !important;
+    --link-color: var(--lw-fg-brand) !important;
+    --color-accent-primary: var(--lw-brand-fill) !important;
+    --color-accent-primary-hover: var(--lw-brand-fill-hover) !important;
+    --color-accent-primary-active: var(--lw-brand-fill-pressed) !important;
+    --button-background-color-primary: var(--lw-button-primary-bg) !important;
+    --button-background-color-primary-hover: var(--lw-button-primary-hover) !important;
+    --button-background-color-primary-active: var(--lw-button-primary-pressed) !important;
+    --button-text-color-primary: var(--lw-button-primary-fg) !important;
+    --button-border-color-primary: transparent !important;
+    --border-radius-small: var(--lw-radius-md) !important;
+    --border-radius-medium: var(--lw-radius-lg) !important;
+    --border-radius-large: var(--lw-radius-xl) !important;
+    /* Gecko's message bars (moz-message-bar: the add-ons manager, dialogs)
+       tint by intent like Thunderbird's in adapters/shared/notifications.css.
+       Thunderbird sets the icon colours on its own bars, which keep theirs. */
+    --background-color-information: var(--lw-messagebar-info-bg) !important;
+    --background-color-warning: var(--lw-messagebar-warning-bg) !important;
+    --background-color-critical: var(--lw-messagebar-error-bg) !important;
+    --background-color-success: var(--lw-messagebar-success-bg) !important;
+    --icon-color-information: var(--lw-messagebar-info-icon) !important;
+    --icon-color-warning: var(--lw-messagebar-warning-icon) !important;
+    --icon-color-critical: var(--lw-messagebar-error-icon) !important;
+    --icon-color-success: var(--lw-messagebar-success-icon) !important;
+  }
+}

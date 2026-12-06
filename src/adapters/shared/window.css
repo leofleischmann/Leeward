@@ -1,0 +1,124 @@
+/* Leeward adapter: main window frame (messenger.xhtml)
+ *
+ * Full-width app bar with title and centred search field, brand blue with the
+ * variant "appbar-brand" (on by default), otherwise in the app background;
+ * plain app background instead of the translucent Windows Mica backdrop.
+ *
+ * Thunderbird sources: mail/base/content/messenger.xhtml (#messengerWindow,
+ * #navigation-toolbox, unified-toolbar, #spacesToolbar),
+ * mail/themes/shared/mail/unifiedToolbar.css, unifiedToolbarShared.css,
+ * mail/themes/shared/mail/spacesToolbar.css (--spaces-total-width).
+ * Coupled with: app-rail.css (rail starts below --lw-appbar-height).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  /* Plain background, no Mica: the panes are cards on this colour. */
+  #messengerWindow,
+  #messengerWindow:-moz-window-inactive {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #messengerWindow :is(#navigation-toolbox, #titlebar) {
+    background-color: var(--lw-bg-app) !important;
+    background-image: none !important;
+    border: none !important;
+  }
+
+  /* App bar */
+  #messengerWindow unified-toolbar {
+    background-color: var(--lw-appbar-bg) !important;
+    color: var(--lw-appbar-fg) !important;
+    border-block-end: none !important;
+  }
+
+  #messengerWindow #unifiedToolbarContainer {
+    block-size: var(--lw-appbar-height) !important;
+    background-color: var(--lw-appbar-bg) !important;
+  }
+
+  /* Span the whole window, including the area above the app rail. The selector
+     itself encodes the expected structure, so it stops matching (and the bar
+     falls back to Thunderbird's layout) if the structure changes. */
+  #messengerWindow .spaces-toolbar:not([hidden]) ~ #navigation-toolbox unified-toolbar {
+    margin-inline-start: calc(-1 * var(--spaces-total-width)) !important;
+  }
+
+  #messengerWindow:not(.customizingUnifiedToolbar) .spaces-toolbar:not([hidden]) ~ #navigation-toolbox #unifiedToolbarContainer {
+    inline-size: 100vw !important;
+  }
+
+  #messengerWindow #unifiedToolbar {
+    padding-block: 0 !important;
+    align-self: stretch !important;
+  }
+
+  #messengerWindow #unifiedToolbar::before {
+    content: var(--lw-appbar-title) !important;
+    flex: 0 0 auto !important;
+    padding-inline: var(--lw-space-16) var(--lw-space-24) !important;
+    font-family: var(--lw-title-font) !important;
+    font-size: var(--lw-appbar-title-size) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-appbar-fg) !important;
+    -moz-window-dragging: drag !important;
+  }
+
+  #messengerWindow #unifiedToolbarContent {
+    min-block-size: 0 !important;
+    padding-block: 0 !important;
+    padding-inline-start: 0 !important;
+  }
+
+  /* Centred search field */
+  #messengerWindow #unifiedToolbarContent .spacer {
+    flex: 0 0 0 !important;
+  }
+
+  #messengerWindow #unifiedToolbarContent .search-bar {
+    flex: 0 1 var(--lw-appbar-search-width) !important;
+    margin-inline: auto !important;
+  }
+
+  #messengerWindow global-search-bar {
+    --search-bar-background: var(--lw-appbar-field-bg) !important;
+    --search-bar-focus-background: var(--lw-appbar-field-bg) !important;
+    --search-bar-border-color: var(--lw-appbar-field-border) !important;
+    --search-bar-color: var(--lw-appbar-field-fg) !important;
+    --search-field-placeholder: var(--lw-appbar-field-placeholder) !important;
+    --button-border-radius: var(--lw-appbar-search-radius) !important;
+    color: var(--lw-appbar-field-fg) !important;
+    block-size: var(--lw-appbar-search-height) !important;
+  }
+
+  /* Buttons on the app bar */
+  #messengerWindow #unifiedToolbarContent :is(.unified-toolbar-button, .button),
+  #messengerWindow #unifiedToolbarContainer .titlebar-button {
+    color: var(--lw-appbar-fg) !important;
+    fill: var(--lw-appbar-fg) !important;
+    border-color: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #messengerWindow #unifiedToolbarContent :is(.unified-toolbar-button, .button):hover,
+  #messengerWindow #unifiedToolbarContainer .titlebar-button:not(.titlebar-close):hover {
+    background-color: var(--lw-appbar-hover) !important;
+  }
+
+  /* Status bar. A theme with images (lwtheme) paints its image here too. */
+  #messengerWindow #status-bar {
+    background-color: var(--lw-bg-app) !important;
+    background-image: none !important;
+    border-block-start: none !important;
+    color: var(--lw-fg-secondary) !important;
+  }
+
+  #messengerWindow,
+  #messengerWindow :is(#messengerBody, #tabs-toolbar, #spacesToolbar) {
+    background-image: none !important;
+  }
+}

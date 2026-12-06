@@ -1,0 +1,96 @@
+/* Leeward – layer 1: semantic tokens
+ *
+ * Meaningful roles (surface, text, stroke, brand) built from primitives.
+ * Light and dark values sit side by side in light-dark(), so the design follows
+ * whatever colour scheme Thunderbird resolves for a document (its own light,
+ * dark or system theme) without any media query.
+ *
+ * light-dark() only accepts colours, so shadows are composed from colour
+ * tokens below instead of being switched as a whole.
+ *
+ * Text colours meet WCAG AA on the surfaces they are used on, in light and
+ * dark; tests/unit/test_contrast.py checks the pairs.
+ *
+ * Tints are mixed from brand-80, so an accent override only needs the brand
+ * stops 40, 60, 70, 80, 100 and 110 (README, "Make it yours").
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+:root {
+  /* Surfaces: one calm app background, content on white cards */
+  --lw-bg-app: light-dark(var(--lw-neutral-95), var(--lw-neutral-12));
+  --lw-bg-card: light-dark(var(--lw-neutral-100), var(--lw-neutral-16));
+  --lw-bg-card-subtle: light-dark(var(--lw-neutral-98), var(--lw-neutral-14));
+  --lw-bg-raised: light-dark(var(--lw-neutral-100), var(--lw-neutral-18));
+  --lw-bg-sunken: light-dark(var(--lw-neutral-92), var(--lw-neutral-8));
+  --lw-bg-hover: light-dark(var(--lw-neutral-96), var(--lw-neutral-20));
+  --lw-bg-hover-app: light-dark(var(--lw-neutral-90), var(--lw-neutral-18));
+  --lw-bg-pressed: light-dark(var(--lw-neutral-88), var(--lw-neutral-24));
+  --lw-bg-selected: light-dark(color-mix(in srgb, var(--lw-brand-80) 12%, var(--lw-neutral-100)),
+    color-mix(in srgb, var(--lw-brand-80) 28%, var(--lw-neutral-16)));
+  --lw-bg-selected-nav: light-dark(color-mix(in srgb, var(--lw-brand-80) 12%, var(--lw-neutral-92)),
+    color-mix(in srgb, var(--lw-brand-80) 16%, var(--lw-neutral-20)));
+  --lw-bg-flagged: light-dark(var(--lw-yellow-tint-light), var(--lw-yellow-tint-dark));
+
+  /* Text */
+  --lw-fg-primary: light-dark(var(--lw-neutral-14), var(--lw-neutral-100));
+  --lw-fg-secondary: light-dark(var(--lw-neutral-38), var(--lw-neutral-84));
+  --lw-fg-tertiary: light-dark(var(--lw-neutral-40), var(--lw-neutral-68));
+  --lw-fg-on-brand: var(--lw-neutral-100);
+  /* Brand foregrounds: brand-80 in light, brand-110 in dark; the strong
+     variant stays readable on brand-tinted selections. */
+  --lw-fg-brand: light-dark(var(--lw-brand-80), var(--lw-brand-110));
+  --lw-fg-brand-strong: light-dark(var(--lw-brand-70), var(--lw-brand-110));
+
+  /* Strokes */
+  --lw-stroke-subtle: light-dark(var(--lw-neutral-92), var(--lw-neutral-24));
+  --lw-stroke-default: light-dark(var(--lw-neutral-82), var(--lw-neutral-40));
+  --lw-stroke-strong: light-dark(var(--lw-neutral-60), var(--lw-neutral-60));
+  --lw-stroke-focus: light-dark(var(--lw-brand-80), var(--lw-brand-100));
+  --lw-outline-card: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.07));
+
+  /* Brand */
+  --lw-brand-fill: light-dark(var(--lw-brand-80), var(--lw-brand-70));
+  --lw-brand-fill-hover: light-dark(var(--lw-brand-70), var(--lw-brand-80));
+  --lw-brand-fill-pressed: light-dark(var(--lw-brand-40), var(--lw-brand-60));
+  --lw-brand-soft: light-dark(color-mix(in srgb, var(--lw-brand-80) 8%, var(--lw-neutral-100)),
+    color-mix(in srgb, var(--lw-brand-80) 22%, var(--lw-neutral-16)));
+  --lw-brand-indicator: light-dark(var(--lw-brand-80), var(--lw-brand-100));
+
+  /* Status: background, stroke and foreground (icons) per intent, from the
+     palette's tints (background, stroke) and its primary (icons) */
+  --lw-status-neutral-bg: light-dark(var(--lw-neutral-96), var(--lw-neutral-8));
+  --lw-status-neutral-stroke: light-dark(var(--lw-neutral-82), var(--lw-neutral-40));
+  --lw-status-neutral-fg: light-dark(var(--lw-neutral-38), var(--lw-neutral-68));
+  --lw-status-warning-bg: light-dark(var(--lw-orange-tint60), var(--lw-orange-shade40));
+  --lw-status-warning-stroke: light-dark(var(--lw-orange-tint40), var(--lw-orange-primary));
+  --lw-status-warning-fg: light-dark(var(--lw-orange-primary), var(--lw-orange-tint20));
+  --lw-status-danger-bg: light-dark(var(--lw-red-tint60), var(--lw-red-shade40));
+  --lw-status-danger-stroke: light-dark(var(--lw-red-tint40), var(--lw-red-primary));
+  --lw-status-danger-fg: light-dark(var(--lw-red-primary), var(--lw-red-tint20));
+  --lw-status-success-bg: light-dark(var(--lw-green-tint60), var(--lw-green-shade40));
+  --lw-status-success-stroke: light-dark(var(--lw-green-tint40), var(--lw-green-primary));
+  --lw-status-success-fg: light-dark(var(--lw-green-primary), var(--lw-green-tint20));
+
+  /* Quiet neutral fills (avatars, chips) */
+  --lw-cool: light-dark(var(--lw-cool-light), var(--lw-cool-dark));
+  --lw-cool-fg: light-dark(var(--lw-cool-fg-light), var(--lw-cool-fg-dark));
+
+  /* Elevation: hairline outline plus a soft drop, colours switch, geometry stays */
+  --lw-shadow-ambient: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --lw-elevation-1: 0 0 0 1px var(--lw-outline-card), 0 1px 2px var(--lw-shadow-ambient);
+
+  /* Scrollbars */
+  --lw-scrollbar-thumb: light-dark(rgba(0, 0, 0, 0.28), rgba(255, 255, 255, 0.28));
+
+  /* App bar: blends into the app background (variant "appbar-brand" makes it blue) */
+  --lw-appbar-bg: var(--lw-bg-app);
+  --lw-appbar-fg: var(--lw-fg-primary);
+  --lw-appbar-hover: var(--lw-bg-hover-app);
+  --lw-appbar-field-bg: var(--lw-bg-card);
+  --lw-appbar-field-fg: var(--lw-fg-primary);
+  --lw-appbar-field-placeholder: var(--lw-fg-tertiary);
+  --lw-appbar-field-border: var(--lw-stroke-subtle);
+}

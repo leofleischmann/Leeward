@@ -1,0 +1,17 @@
+/* Leeward variant "contrast" (off by default): darker secondary text and
+ * stronger lines and outlines, in light and dark. Text pairs reach WCAG AAA
+ * (7:1) where the design uses secondary and tertiary text
+ * (tests/unit/test_contrast.py).
+ * On: pref leeward.contrast = true (userChrome build). Tokens only.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+:root {
+  --lw-fg-secondary: light-dark(var(--lw-neutral-26), var(--lw-neutral-92));
+  --lw-fg-tertiary: light-dark(var(--lw-neutral-32), var(--lw-neutral-84));
+  --lw-stroke-subtle: light-dark(var(--lw-neutral-82), var(--lw-neutral-44));
+  --lw-stroke-default: light-dark(var(--lw-neutral-60), var(--lw-neutral-68));
+  --lw-outline-card: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.24));
+}

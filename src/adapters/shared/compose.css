@@ -1,0 +1,186 @@
+/* Leeward adapter: compose window (messengercompose.xhtml)
+ *
+ * Toolbar as a card with a primary "Send" button, recipient labels as outlined
+ * buttons, fields without boxes (only an underline that turns brand-coloured
+ * on focus), recipients as chips, and the editor as a card.
+ *
+ * Thunderbird sources: mail/components/compose/content/messengercompose.xhtml
+ * (#msgcomposeWindow, #compose-toolbox, #compose-toolbar-menubar2, #mail-menubar,
+ * #composeToolbar2, #button-send,
+ * #composeContentBox, #MsgHeadersToolbar, #identityLabel, .address-label-container,
+ * .address-container, #msgIdentity, #msgSubject, #subjectLabel, #FormatToolbox,
+ * #FormatToolbar, #headersSplitter, #messageArea, #attachmentArea),
+ * mail/themes/shared/mail/messengercompose.css (.address-pill).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #msgcomposeWindow,
+  #msgcomposeWindow:-moz-window-inactive {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  /* Menu bar as a quiet row of ribbon-like tabs */
+  #msgcomposeWindow #compose-toolbar-menubar2 {
+    padding: var(--lw-space-4) var(--lw-space-8) 0 !important;
+  }
+
+  #msgcomposeWindow #mail-menubar > menu {
+    padding: var(--lw-space-4) var(--lw-space-10) !important;
+    border-radius: var(--lw-radius-lg) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #msgcomposeWindow #mail-menubar > menu:is(:hover, [open], [_moz-menuactive]) {
+    background-color: var(--lw-bg-hover-app) !important;
+  }
+
+  /* Toolbar as a card */
+  #msgcomposeWindow #compose-toolbox,
+  #msgcomposeWindow #compose-toolbox > toolbar {
+    background-color: var(--lw-bg-app) !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Same specificity as the toolbox rule above plus one, so the card wins. */
+  #msgcomposeWindow #compose-toolbox > #composeToolbar2 {
+    background-color: var(--lw-pane-bg) !important;
+    margin: var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+    padding: var(--lw-space-4) var(--lw-space-8) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+  }
+
+  #msgcomposeWindow #composeToolbar2 toolbarbutton:not(#button-send) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #msgcomposeWindow #composeToolbar2 toolbarbutton:not(#button-send):hover {
+    background-color: var(--lw-icon-button-hover) !important;
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  /* Primary action */
+  #msgcomposeWindow #button-send {
+    background-color: var(--lw-button-primary-bg) !important;
+    color: var(--lw-button-primary-fg) !important;
+    fill: var(--lw-button-primary-fg) !important;
+    stroke: var(--lw-button-primary-fg) !important;
+    border: 1px solid var(--lw-button-primary-bg) !important;
+    border-radius: var(--lw-button-radius) !important;
+    padding-inline: var(--lw-space-12) var(--lw-space-16) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    box-shadow: none !important;
+  }
+
+  #msgcomposeWindow #button-send:hover {
+    background-color: var(--lw-button-primary-hover) !important;
+  }
+
+  #msgcomposeWindow #button-send:hover:active {
+    background-color: var(--lw-button-primary-pressed) !important;
+  }
+
+  /* Header fields and editor as one card */
+  #msgcomposeWindow #composeContentBox {
+    background-color: var(--lw-pane-bg) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    margin: var(--lw-pane-gap) !important;
+    padding-inline: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #msgcomposeWindow :is(#MsgHeadersToolbar, #FormatToolbox, #messageArea) {
+    background-color: var(--lw-pane-bg) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #msgcomposeWindow #MsgHeadersToolbar {
+    padding: var(--lw-space-12) var(--lw-space-16) var(--lw-space-4) 0 !important;
+  }
+
+  /* From / To / Cc / Bcc labels as outlined buttons */
+  #msgcomposeWindow :is(#identityLabel, .address-label-container label) {
+    border: 1px solid var(--lw-button-border) !important;
+    border-radius: var(--lw-button-radius) !important;
+    padding: 3px var(--lw-space-10) !important;
+    margin-inline-end: var(--lw-space-8) !important;
+    background-color: var(--lw-button-bg) !important;
+    color: var(--lw-button-fg) !important;
+  }
+
+  #msgcomposeWindow .address-label-container label:hover {
+    background-color: var(--lw-button-hover) !important;
+  }
+
+  #msgcomposeWindow #subjectLabel {
+    color: var(--lw-fg-secondary) !important;
+    margin-inline-end: var(--lw-space-8) !important;
+  }
+
+  /* Fields: underline only */
+  #msgcomposeWindow :is(.address-container, #msgSubject, #msgIdentity) {
+    border: none !important;
+    border-block-end: 1px solid var(--lw-input-underline) !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: var(--lw-input-fg) !important;
+  }
+
+  #msgcomposeWindow :is(.address-container[focused="true"], #msgSubject:focus) {
+    border-block-end: 2px solid var(--lw-input-focus) !important;
+    outline: none !important;
+  }
+
+  #msgcomposeWindow #msgSubject {
+    font-size: var(--lw-input-size) !important;
+    min-block-size: var(--lw-input-height) !important;
+  }
+
+  /* Recipients as chips */
+  #msgcomposeWindow .address-pill {
+    background-color: var(--lw-chip-bg) !important;
+    border-radius: var(--lw-radius-circle) !important;
+    box-shadow: none !important;
+    color: var(--lw-chip-fg) !important;
+  }
+
+  #msgcomposeWindow .address-pill[selected] {
+    background-color: var(--lw-button-primary-bg) !important;
+    color: var(--lw-button-primary-fg) !important;
+  }
+
+  /* Formatting bar flat above the text */
+  #msgcomposeWindow :is(#FormatToolbox, #FormatToolbar) {
+    border: none !important;
+    border-block-end: 1px solid var(--lw-divider) !important;
+    box-shadow: none !important;
+    padding-inline: var(--lw-space-12) !important;
+  }
+
+  #msgcomposeWindow #FormatToolbar toolbarbutton:hover {
+    background-color: var(--lw-icon-button-hover) !important;
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  #msgcomposeWindow #headersSplitter {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+
+  #msgcomposeWindow #attachmentArea {
+    background-color: var(--lw-pane-bg) !important;
+    border-color: var(--lw-divider) !important;
+  }
+}

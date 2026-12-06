@@ -1,0 +1,28 @@
+/* Leeward adapter: menus and popups (every document)
+ *
+ * Thunderbird declares the panel variables on the popup elements themselves
+ * (not on :root), and on Windows 11 forces the system Mica colour with
+ * !important. User-origin !important beats both, so menus get one opaque,
+ * rounded surface everywhere.
+ *
+ * Thunderbird sources: mail/themes/shared/mail/variables.css
+ * (:is(menupopup, panel) { --panel-* }), mail/themes/shared/mail/contextMenu.css.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  :is(menupopup, panel):not(.autoscroller) {
+    --panel-background-color: var(--lw-menu-bg) !important;
+    --panel-text-color: var(--lw-menu-fg) !important;
+    --panel-border-color: var(--lw-menu-border) !important;
+    --panel-border-radius: var(--lw-menu-radius) !important;
+    --panel-background-color-dimmed: var(--lw-menu-item-hover) !important;
+    --panel-background-color-dimmed-further: var(--lw-menu-item-pressed) !important;
+  }
+
+  menupopup > :is(menu, menuitem) {
+    border-radius: var(--lw-menu-item-radius) !important;
+  }
+}

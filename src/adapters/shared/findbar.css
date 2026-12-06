@@ -1,0 +1,56 @@
+/* Leeward adapter: find bar (every document)
+ *
+ * The bar for finding text in a message (Ctrl+F in the reading pane, in a
+ * message tab or window, in the compose editor and in web tabs). It sits on
+ * the pane it searches, separated by the divider; the field gets the input
+ * style, the arrows and the close button the icon button style.
+ *
+ * The bar's inner elements come from Gecko's findbar.js (toolkit), which is
+ * not part of the Thunderbird sources, so they are selected by element name
+ * only.
+ *
+ * Thunderbird sources: mail/base/content/aboutMessage.xhtml
+ * (<lazy-findbar id="findToolbar">), mail/base/content/templates/
+ * messagePaneTemplate.inc.xhtml, mail/components/compose/content/
+ * messengercompose.xhtml (#FindToolbar), mail/themes/shared/mail/messenger.css
+ * (findbar, #messagepanebox > findbar).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  findbar {
+    background-color: var(--lw-pane-bg) !important;
+    background-image: none !important;
+    color: var(--lw-fg-primary) !important;
+    border-block-start: 1px solid var(--lw-divider) !important;
+    padding: var(--lw-space-6) var(--lw-space-16) !important;
+  }
+
+  findbar input {
+    appearance: none !important;
+    padding: var(--lw-space-4) var(--lw-space-8) !important;
+    background-color: var(--lw-input-bg) !important;
+    color: var(--lw-input-fg) !important;
+    border: 1px solid var(--lw-input-border) !important;
+    border-radius: var(--lw-input-radius) !important;
+  }
+
+  findbar input:focus {
+    border-color: var(--lw-input-focus) !important;
+  }
+
+  findbar toolbarbutton {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--lw-icon-button-fg) !important;
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  findbar toolbarbutton:not([disabled]):hover {
+    background-color: var(--lw-icon-button-hover) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+}

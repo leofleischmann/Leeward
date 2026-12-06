@@ -1,0 +1,126 @@
+/* Leeward – layer 1: primitive tokens
+ *
+ * Raw values only: palettes, radii, spacing, type. Colour primitives are only
+ * referenced from src/tokens/ and src/variants/; the bridge and the adapters
+ * use semantic and component tokens, so a palette change never needs a
+ * selector change (enforced by tools/csslint.py). Spacing, radii, weights and
+ * the type ramp are a shared scale and may be used everywhere.
+ *
+ * Colour ramps follow Microsoft Fluent 2 (design tokens published under the
+ * MIT licence in microsoft/fluentui). Only values are reused, no assets.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+:root {
+  /* Neutral ramp, named by lightness in percent. */
+  --lw-neutral-0: #000000;
+  --lw-neutral-4: #0a0a0a;
+  --lw-neutral-8: #141414;
+  --lw-neutral-12: #1f1f1f;
+  --lw-neutral-14: #242424;
+  --lw-neutral-16: #292929;
+  --lw-neutral-18: #2e2e2e;
+  --lw-neutral-20: #333333;
+  --lw-neutral-24: #3d3d3d;
+  --lw-neutral-26: #424242;
+  --lw-neutral-32: #525252;
+  --lw-neutral-38: #616161;
+  --lw-neutral-40: #666666;
+  --lw-neutral-44: #707070;
+  --lw-neutral-60: #999999;
+  --lw-neutral-68: #adadad;
+  --lw-neutral-74: #bdbdbd;
+  --lw-neutral-82: #d1d1d1;
+  --lw-neutral-84: #d6d6d6;
+  --lw-neutral-88: #e0e0e0;
+  --lw-neutral-90: #e6e6e6;
+  --lw-neutral-92: #ebebeb;
+  --lw-neutral-94: #f0f0f0;
+  --lw-neutral-95: #f3f3f3;
+  --lw-neutral-96: #f5f5f5;
+  --lw-neutral-98: #fafafa;
+  --lw-neutral-100: #ffffff;
+
+  /* Brand ramp (Fluent "communication blue"). */
+  --lw-brand-20: #082338;
+  --lw-brand-30: #0a2e4a;
+  --lw-brand-40: #0c3b5e;
+  --lw-brand-50: #0e4775;
+  --lw-brand-60: #0f548c;
+  --lw-brand-70: #115ea3;
+  --lw-brand-80: #0f6cbd;
+  --lw-brand-90: #2886de;
+  --lw-brand-100: #479ef5;
+  --lw-brand-110: #62abf5;
+  --lw-brand-120: #77b7f7;
+  --lw-brand-130: #96c6fa;
+  --lw-brand-140: #b4d6fa;
+  --lw-brand-150: #cfe4fa;
+  --lw-brand-160: #ebf3fc;
+
+  /* Cool neutrals for avatars and quiet surfaces. */
+  --lw-cool-light: #e8ecf2;
+  --lw-cool-dark: #363b42;
+  --lw-cool-fg-light: #4a5361;
+  --lw-cool-fg-dark: #c9ced6;
+
+  /* Warm tint for flagged items. */
+  --lw-yellow-tint-light: #fff9e6;
+  --lw-yellow-tint-dark: #3b3420;
+
+  /* Status palettes (Fluent "dark orange", "red", "green"): backgrounds,
+     strokes and foregrounds of message bars. */
+  --lw-orange-shade40: #411200;
+  --lw-orange-primary: #da3b01;
+  --lw-orange-tint20: #e9835e;
+  --lw-orange-tint40: #f4bfab;
+  --lw-orange-tint60: #fdf6f3;
+  --lw-red-shade40: #3f1011;
+  --lw-red-primary: #d13438;
+  --lw-red-tint20: #e37d80;
+  --lw-red-tint40: #eeacb2;
+  --lw-red-tint60: #fdf3f4;
+  --lw-green-shade40: #052505;
+  --lw-green-primary: #107c10;
+  --lw-green-tint20: #54b054;
+  --lw-green-tint40: #9fd89f;
+  --lw-green-tint60: #f1faf1;
+
+  /* Radii. */
+  --lw-radius-sm: 2px;
+  --lw-radius-md: 4px;
+  --lw-radius-lg: 6px;
+  --lw-radius-xl: 8px;
+  --lw-radius-2xl: 12px;
+  --lw-radius-circle: 9999px;
+
+  /* Spacing on a 2px/4px grid. */
+  --lw-space-2: 2px;
+  --lw-space-4: 4px;
+  --lw-space-6: 6px;
+  --lw-space-8: 8px;
+  --lw-space-10: 10px;
+  --lw-space-12: 12px;
+  --lw-space-16: 16px;
+  --lw-space-20: 20px;
+  --lw-space-24: 24px;
+
+  /* Type. Segoe UI is only referenced as a system font, never shipped. Sizes
+     are relative to Thunderbird's root font size, which follows its font size
+     and density settings. */
+  --lw-font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "SF Pro Text",
+    Cantarell, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --lw-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "SF Pro Display",
+    Cantarell, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --lw-font-size-caption: 0.88rem;
+  --lw-font-size-small: 0.92rem;
+  --lw-font-size-body: 1rem;
+  --lw-font-size-body-large: 1.05rem;
+  --lw-font-size-title: 1.35rem;
+  --lw-font-size-title-large: 1.55rem;
+  --lw-line-height-title: 1.25;
+  --lw-weight-regular: 400;
+  --lw-weight-semibold: 600;
+}

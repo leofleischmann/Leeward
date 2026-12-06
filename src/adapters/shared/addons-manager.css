@@ -1,0 +1,46 @@
+/* Leeward adapter: add-ons manager (about:addons)
+ *
+ * Only reachable with the userChrome.css build (userContent.css, targets.json
+ * "content_documents"): the page has no lightweightthemes attribute.
+ * Like the settings: the categories on the app background with the pills of
+ * the folder pane, the page as a card. The categories are Gecko's
+ * moz-page-nav buttons; their look lives in a shadow root and is set through
+ * the --page-nav-button-* properties they read.
+ *
+ * Gecko sources (not part of the comm sources the static test reads, so
+ * checked at runtime, tests/runtime/run.py view "addons"):
+ * toolkit/mozapps/extensions/content/aboutaddons.html
+ * (#full, #sidebar, categories-box, #content, #page-header, .sticky-container),
+ * toolkit/content/widgets/moz-page-nav/moz-page-nav-button.css.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  :root:has(categories-box),
+  :root:has(categories-box) > body,
+  #full > #sidebar:has(> categories-box) {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  categories-box moz-page-nav-button {
+    --page-nav-button-border-radius: var(--lw-nav-item-radius) !important;
+    --page-nav-button-text-color-hover: var(--lw-fg-primary) !important;
+    --page-nav-button-background-color-hover: var(--lw-nav-item-hover) !important;
+    --page-nav-button-background-color-selected: var(--lw-nav-item-selected) !important;
+  }
+
+  #full > #sidebar:has(> categories-box) + #content {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: var(--lw-pane-gap) var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+  }
+
+  /* The header stays on top while the list scrolls: it needs the card colour. */
+  #full > #content > #page-header .sticky-container {
+    background-color: var(--lw-pane-bg) !important;
+  }
+}

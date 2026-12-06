@@ -1,0 +1,59 @@
+/* Leeward adapter: mail tab layout (about:3pane)
+ *
+ * Folder pane directly on the app background, message list and reading pane
+ * as separate cards; the account overview, which replaces both when an
+ * account is selected, is a card too.
+ *
+ * Thunderbird sources: mail/base/content/about3Pane.xhtml (body > #folderPane,
+ * #threadPane, #messagePane, #accountCentralBrowser, hr[is="pane-splitter"]),
+ * mail/themes/shared/mail/about3Pane.css (grid layout).
+ * Coupled with: folder-pane.css, message-list.css, reading-pane.css,
+ * account-central.css, today-pane.css (gap to the reading pane).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  body:has(> #threadPane) {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  body:has(> #threadPane) > :is(#threadPane, #messagePane, #accountCentralBrowser) {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    overflow: hidden !important;
+  }
+
+  /* Account overview (account-central.css) in place of list and message */
+  body:has(> #threadPane) > #accountCentralBrowser {
+    margin-block: 0 var(--lw-pane-gap) !important;
+    margin-inline-end: var(--lw-pane-gap) !important;
+  }
+
+  body:has(> #threadPane) > #threadPane {
+    margin-block: 0 var(--lw-pane-gap) !important;
+  }
+
+  body:has(> #threadPane) > #messagePane {
+    margin-block: 0 var(--lw-pane-gap) !important;
+    margin-inline-end: var(--lw-pane-gap) !important;
+  }
+
+  /* Wide layout: the reading pane sits below the list and spans the row. */
+  body.layout-wide:has(> #threadPane) > #messagePane {
+    margin-inline-start: var(--lw-pane-gap) !important;
+  }
+
+  /* Splitters stay draggable but invisible. */
+  body:has(> #threadPane) > hr[is="pane-splitter"] {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+
+  body:has(> #threadPane) > #messagePaneSplitter {
+    min-inline-size: var(--lw-pane-gap) !important;
+  }
+}

@@ -1,0 +1,220 @@
+# Checks on every push to dev, on every pull request and weekly. Leeward takes
+# every new Thunderbird version, so the weekly run is how a change in
+# Thunderbird shows up: it checks the sources of the current release and of
+# the next one (comm-beta, about four weeks ahead) and runs the runtime tests
+# on the oldest supported release, the newest release and the newest ESR;
+# GitHub mails a failure. keep-schedule stops GitHub from pausing the weekly
+# run when the repository has been quiet for a while.
+# Every step calls the same scripts as a local run (tools/check.py,
+# CONTRIBUTING.md). A pull request into main also gets the release check
+# (tools/release.py check). ci-ok sums up every job; it is the check that
+# main's branch protection requires (tools/github_setup.py).
+# Releases: release.yml.
+name: ci
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    outputs:
+      # Thunderbird for the runtime tests, e.g. ["161.0", "162.0", "153.8.0esr"],
+      # and the newest release.
+      thunderbird: ${{ steps.thunderbird.outputs.versions }}
+      newest: ${{ steps.thunderbird.outputs.newest }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # fetch_sources.py keeps the trees it has; of a tree that follows a branch
+      # (comm-release) it fetches again what newer commits changed. A cache
+      # entry cannot be updated, so it lasts one ISO week: later runs of the
+      # week have little to fetch, and each week starts from fresh trees.
+      - name: Week
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Cache Thunderbird sources
+        uses: actions/cache@v6
+        with:
+          path: .cache/sources
+          key: sources-${{ steps.week.outputs.week }}-${{ hashFiles('targets.json', 'tools/fetch_sources.py') }}
+      - name: Lint, build, unit, installer (sh) and static tests (current release included)
+        run: python -I tools/check.py --fetch
+      - name: Thunderbird for the runtime tests (oldest supported, newest release, newest ESR)
+        id: thunderbird
+        run: |
+          python -I tools/fetch_thunderbird.py --resolve > thunderbird.txt
+          cat thunderbird.txt
+          cat thunderbird.txt >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: leeward-dist
+          path: |
+            dist/*.xpi
+            dist/*.zip
+
+  next-thunderbird:
+    # The next release (comm-beta, about four weeks ahead): fails the weekly
+    # and manual runs, so there is time to fix Leeward before it ships; on
+    # pushes and pull requests only a warning.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Week
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Cache the sources of comm-beta
+        uses: actions/cache@v6
+        with:
+          path: .cache/sources
+          key: sources-next-${{ steps.week.outputs.week }}-${{ hashFiles('tools/fetch_sources.py') }}
+      - name: Build
+        run: python -I tools/build.py --no-exe
+      - name: Static test against comm-beta
+        continue-on-error: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+        run: |
+          python -I tools/fetch_sources.py --major comm-beta --repo comm-beta=releases/comm-beta
+          python -I tests/static/test_static.py --channel release --against comm-beta || {
+            echo "::warning::The next Thunderbird (comm-beta) lacks building blocks Leeward uses; fix them before it ships (CONTRIBUTING.md)."
+            exit 1
+          }
+
+  installer-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build (with the installer exe)
+        run: |
+          python -I tools/build.py --no-exe
+          python -I tools/build_exe.py --require
+      - name: Installer tests (exe, sh in Git Bash, each undoing what the other installed)
+        run: python -I -m unittest discover -s tests/install -v
+      - uses: actions/upload-artifact@v7
+        with:
+          name: leeward-windows
+          path: |
+            dist/*.exe
+            dist/SHA256SUMS
+
+  installer-e2e:
+    needs: checks
+    runs-on: ubuntu-latest
+    env:
+      TB: ${{ needs.checks.outputs.newest }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Libraries for Thunderbird
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libasound2t64 libgtk-3-0t64 libdbus-glib-1-2
+      - name: Download Thunderbird ${{ env.TB }}
+        run: python -I tools/fetch_thunderbird.py --version "$TB"
+      - name: Build
+        run: python -I tools/build.py
+      - name: Install, use and remove with install.sh and a real Thunderbird
+        run: python -I tests/runtime/installer_e2e.py --installer sh --binary "$TB"
+
+  runtime:
+    needs: checks
+    runs-on: ubuntu-latest
+    env:
+      TB: ${{ matrix.thunderbird }}
+    strategy:
+      fail-fast: false
+      matrix:
+        thunderbird: ${{ fromJSON(needs.checks.outputs.thunderbird) }}
+        args:
+          - "--route userchrome --scheme light"
+          - "--route userchrome --scheme dark --density 2"
+          - "--route theme --scheme light"
+          - "--route theme --scheme dark"
+          - "--pref leeward.appbar-brand=false"
+          - "--pref leeward.flat=true --pref leeward.contrast=true --pref leeward.mono-folder-icons=false"
+          - "--scheme dark --pref leeward.contrast=true"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Libraries for Thunderbird
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libasound2t64 libgtk-3-0t64 libdbus-glib-1-2
+      - name: Download Thunderbird ${{ env.TB }}
+        run: python -I tools/fetch_thunderbird.py --version "$TB"
+      - name: Build
+        run: python -I tools/build.py
+      - name: Runtime test
+        # The channel follows from the version (run.py): esr153 for 153.8.0esr.
+        run: python -I tests/runtime/run.py ${{ matrix.args }} --binary "$TB"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: runtime-${{ strategy.job-index }}
+          path: tests/runtime/out/
+
+  release-check:
+    # Into main only from dev, with a new version and its changelog section
+    # (or nothing that a release contains), so that merging can publish it.
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: From dev of this repository
+        if: github.head_ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "::error::Pull requests go to dev; main only takes dev (CONTRIBUTING.md#release)."
+          exit 1
+      - name: New version with its changelog section
+        run: python -I tools/release.py check --base origin/main
+
+  keep-schedule:
+    # GitHub pauses the schedule of a public repository after 60 days without
+    # activity, without a mail. Enabling the workflow starts the 60 days anew,
+    # so the weekly run keeps itself going while nothing else changes.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Enable ci.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/enable"
+
+  ci-ok:
+    # The one required check: passes when no job failed (skipped jobs count as
+    # passed, e.g. release-check outside pull requests into main).
+    if: always()
+    needs: [checks, next-thunderbird, installer-windows, installer-e2e, runtime, release-check, keep-schedule]
+    runs-on: ubuntu-latest
+    steps:
+      - name: A job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+      - name: Every job passed or was skipped
+        run: echo ok

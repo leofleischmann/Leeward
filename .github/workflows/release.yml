@@ -1,0 +1,86 @@
+# Publishes a release when main carries a version that has none yet, that is
+# after a pull request from dev was merged (CONTRIBUTING.md#release). On
+# Windows: builds everything from the sources (the setup exe included), runs
+# every check that needs no Thunderbird (CI ran the runtime tests on the pull
+# request), then publishes tag v<version> with the setup, the userChrome
+# package, the themes, SHA256SUMS and the version's changelog section as notes.
+# GitHub adds the source code archives. A merge that only changed documentation
+# keeps the version and releases nothing. Logic: tools/release.py.
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write      # the tag and the release
+      id-token: write      # build provenance of the files
+      attestations: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Version, and is it released yet?
+        id: version
+        run: |
+          version=$(python -I tools/release.py version)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Leeward $version is released already; nothing to do."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Week
+        if: steps.version.outputs.new == 'true'
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # One ISO week, as in ci.yml: the branches the sources come from move on.
+      - name: Cache Thunderbird sources
+        if: steps.version.outputs.new == 'true'
+        uses: actions/cache@v6
+        with:
+          path: .cache/sources
+          key: sources-${{ steps.week.outputs.week }}-${{ hashFiles('targets.json', 'tools/fetch_sources.py') }}
+      - name: Build and check (lint, build with the exe, unit, installer and static tests)
+        if: steps.version.outputs.new == 'true'
+        run: python -I tools/check.py --fetch
+      - name: Release notes and files
+        if: steps.version.outputs.new == 'true'
+        run: |
+          python -I tools/release.py notes --footer --repo "$GITHUB_REPOSITORY" > release-notes.md
+          python -I tools/release.py assets > release-assets.txt
+          cat release-assets.txt
+      - name: Build provenance (gh attestation verify)
+        if: steps.version.outputs.new == 'true' && !github.event.repository.private
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/Leeward-Setup-*.exe
+            dist/leeward-*-userchrome.zip
+            dist/leeward-*.xpi
+      - name: Publish
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mapfile -t files < release-assets.txt
+          gh release create "v$VERSION" "${files[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Leeward $VERSION" --notes-file release-notes.md

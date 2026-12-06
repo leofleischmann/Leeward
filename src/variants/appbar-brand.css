@@ -1,0 +1,21 @@
+/* Leeward variant "appbar-brand" (on by default): brand-blue app bar with
+ * a white search field - blue in light and dark.
+ * Off (pref leeward.appbar-brand = false in the userChrome build, or
+ * `tools/build.py --no-feature appbar-brand`): the app bar blends into the
+ * app background. Tokens only, no selectors, no !important (later in the
+ * bundle than the defaults, so it wins by order).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+:root {
+  --lw-appbar-bg: light-dark(var(--lw-brand-80), var(--lw-brand-70));
+  --lw-appbar-fg: var(--lw-neutral-100);
+  --lw-appbar-hover: light-dark(var(--lw-brand-70), var(--lw-brand-60));
+  --lw-appbar-field-bg: light-dark(var(--lw-neutral-100), var(--lw-neutral-16));
+  --lw-appbar-field-fg: light-dark(var(--lw-neutral-14), var(--lw-neutral-100));
+  --lw-appbar-field-placeholder: light-dark(var(--lw-neutral-38), var(--lw-neutral-68));
+  --lw-appbar-field-border: transparent;
+  --lw-appbar-search-radius: var(--lw-radius-lg);
+}

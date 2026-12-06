@@ -1,0 +1,28 @@
+/* Leeward adapter (option "mono-folder-icons", on by default): one calm
+ * line-icon colour for every folder instead of Thunderbird's colour per
+ * folder type. Off (pref leeward.mono-folder-icons = false): Thunderbird's
+ * own colours.
+ *
+ * Thunderbird sources: mail/themes/shared/mail/folderColors.css
+ * (--folder-color-*).
+ * Coupled with: folder-pane.css (the selected folder's icon in brand).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  :root {
+    --folder-color-inbox: var(--lw-nav-icon) !important;
+    --folder-color-draft: var(--lw-nav-icon) !important;
+    --folder-color-sent: var(--lw-nav-icon) !important;
+    --folder-color-archive: var(--lw-nav-icon) !important;
+    --folder-color-spam: var(--lw-nav-icon) !important;
+    --folder-color-trash: var(--lw-nav-icon) !important;
+    --folder-color-template: var(--lw-nav-icon) !important;
+    --folder-color-newsletter: var(--lw-nav-icon) !important;
+    --folder-color-outbox: var(--lw-nav-icon) !important;
+    --folder-color-folder: var(--lw-nav-icon) !important;
+    --folder-color-folder-filter: var(--lw-nav-icon) !important;
+  }
+}

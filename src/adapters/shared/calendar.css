@@ -1,0 +1,112 @@
+/* Leeward adapter: calendar and tasks (calendar tab in messenger.xhtml)
+ *
+ * The calendar views are almost entirely driven by Thunderbird's --view*
+ * variables, so this adapter mostly sets variables: brand-tinted today,
+ * brand selection and drag colours, the view area as a card.
+ *
+ * The mini month (calendar-minimonth, also in date pickers) shows today as a
+ * filled brand circle and the selected day as a tinted circle;
+ * its colours are variables declared on the element itself.
+ *
+ * Thunderbird sources: calendar/base/content/calendar-tab-panels.inc.xhtml
+ * (#calendarTabPanel, #calendarContent, #calSidebar, #calendarDisplayBox,
+ * #calendar-view-box, #todo-tab-panel; tasks: #calendar-task-box,
+ * #task-addition-box, #view-task-edit-field, #calendar-task-tree,
+ * #calendar-task-details-container, #calendar-task-details,
+ * #calendar-task-details-description), calendar/base/themes/common/
+ * calendar-views.css (--view*, --calendar-view-toggle-*),
+ * calendar/base/content/widgets/calendar-minimonth.js (.minimonth-day[today],
+ * [selected]), calendar/base/themes/common/widgets/minimonth.css (--mmDay*).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  :root {
+    --viewBackground: var(--lw-pane-bg) !important;
+    --viewColor: var(--lw-fg-primary) !important;
+    --viewBorderColor: var(--lw-stroke-subtle) !important;
+    --viewTodayBackground: var(--lw-calendar-today) !important;
+    --viewTodayWeekendBackground: var(--lw-calendar-today) !important;
+    --viewDayBoxSelectedBackground: var(--lw-calendar-selected) !important;
+    --viewWeekendBackground: var(--lw-calendar-weekend) !important;
+    --viewTodayLabelColor: var(--lw-calendar-today-label-fg) !important;
+    --viewTodayLabelBackground: var(--lw-calendar-today-label) !important;
+    --viewDragboxBackground: var(--lw-brand-fill) !important;
+    --viewDropshadowBackground: var(--lw-brand-fill) !important;
+    --viewTimeBoxColor: var(--lw-fg-secondary) !important;
+    --calendar-view-toggle-selected-background: var(--lw-pane-bg) !important;
+    --calendar-view-toggle-selected-hover-background: var(--lw-pane-bg) !important;
+  }
+
+  #calendarTabPanel,
+  #calendarContent,
+  #calSidebar {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  /* Tasks: the list and its details as one card, the input row on top. */
+  #calendar-task-box {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: 0 var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+    overflow: hidden !important;
+  }
+
+  #task-addition-box {
+    background-color: var(--lw-pane-bg) !important;
+    border: none !important;
+    border-block-end: 1px solid var(--lw-divider) !important;
+    padding: var(--lw-space-8) var(--lw-space-12) !important;
+  }
+
+  #view-task-edit-field,
+  #task-text-filter-field {
+    border-radius: var(--lw-input-radius) !important;
+  }
+
+  #calendar-task-tree {
+    background-color: var(--lw-pane-bg) !important;
+  }
+
+  #calendar-task-details-container {
+    background-color: var(--lw-pane-bg) !important;
+    border-block-start: 1px solid var(--lw-divider) !important;
+  }
+
+  /* The selected task's actions, title and description belong to the card:
+     Thunderbird puts them on a sunken band and the app background. The
+     description itself is a content frame (about:blank) with Gecko's colour. */
+  #calendar-task-details-container > #calendar-task-details,
+  #calendar-task-details-container #calendar-task-details-description {
+    background-color: var(--lw-pane-bg) !important;
+  }
+
+  #calendarDisplayBox {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: 0 var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+    overflow: hidden !important;
+  }
+
+  calendar-minimonth {
+    --mmDayBorderRadius: var(--lw-radius-circle) !important;
+    --mmDayBorderColor: transparent !important;
+    --mmDayTodayBackground: var(--lw-calendar-today-label) !important;
+    --mmDayTodayBorderColor: transparent !important;
+    --mmDayTodayColor: var(--lw-calendar-today-label-fg) !important;
+    --mmDaySelectedBackground: var(--lw-calendar-selected) !important;
+    --mmDaySelectedColor: var(--lw-calendar-selected-fg) !important;
+    --mmDaySelectedBorderColor: transparent !important;
+  }
+
+  /* Today stays a filled circle when it is also the selected day. */
+  calendar-minimonth .minimonth-day[today="true"][selected] {
+    background-color: var(--lw-calendar-today-label) !important;
+    color: var(--lw-calendar-today-label-fg) !important;
+  }
+}

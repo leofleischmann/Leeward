@@ -1,0 +1,272 @@
+/* Leeward adapter: further mail windows and pages
+ *
+ * A message in its own window or tab, Search Messages, the filter rule
+ * editor, the OpenPGP key manager, Saved Files and the import tool. Like the
+ * main window: the app background around, the content on cards, toolbars and
+ * menu bars flat on the background, lists without boxes. Buttons, fields and
+ * selection colours come from the bridge.
+ * Saved Files and the import tool are pages in a tab: only the userChrome
+ * build reaches them (targets.json "content_documents"). Each surface has its
+ * runtime check (tests/runtime/run.py views msgwindow, msgtab, searchdialog,
+ * filtereditor, keymanager, downloads, import).
+ *
+ * Thunderbird sources: mail/base/content/messageWindow.xhtml
+ * (#messengerWindow with windowtype mail:messageWindow, #mail-toolbox,
+ * #toolbar-menubar, #mail-menubar, #mail-bar3, #messageBrowser),
+ * mail/base/content/messenger.xhtml (#tabpanelcontainer,
+ * mailMessageTabTemplate), mail/base/content/searchDialog.xhtml
+ * (SearchDialog.xhtml in 153: #searchMailWindow, #searchTerms, #searchResults,
+ * #gray_horizontal_splitter, #threadTree, #status-bar),
+ * mailnews/search/content/searchTerm.inc.xhtml (#searchTermList),
+ * mailnews/search/content/FilterEditor.xhtml (#FilterEditor, #filterNameBox,
+ * #applyFiltersSettings, #searchTermListBox, #filterActionsBox,
+ * #filterActionList), mail/extensions/openpgp/content/ui/
+ * enigmailKeyManager.xhtml (#enigmailKeyManager, #openPgpKeyManagerDialog,
+ * #main-menubar, #pgpKeyList, #statusLine), mail/components/downloads/
+ * content/aboutDownloads.xhtml (#aboutDownloads, #downloadTopBox,
+ * #downloadBottomBox, #msgDownloadsRichListBox, #clearDownloads),
+ * mailnews/import/content/aboutImport.xhtml (#main, .tabPane, #stepNav).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  /* A message in its own window: menu bar and toolbar flat on the app
+     background (window.css gives the window its colour), the message on a
+     card. */
+  :root[windowtype="mail:messageWindow"] #mail-toolbox,
+  :root[windowtype="mail:messageWindow"] #mail-toolbox > toolbar {
+    background-color: var(--lw-bg-app) !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  :root[windowtype="mail:messageWindow"] #mail-toolbox > #toolbar-menubar {
+    padding: var(--lw-space-4) var(--lw-space-8) 0 !important;
+  }
+
+  :root[windowtype="mail:messageWindow"] #mail-menubar > menu,
+  #enigmailKeyManager #main-menubar > menu {
+    padding: var(--lw-space-4) var(--lw-space-10) !important;
+    border-radius: var(--lw-radius-lg) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  :root[windowtype="mail:messageWindow"] #mail-menubar > menu:is(:hover, [open], [_moz-menuactive]),
+  #enigmailKeyManager #main-menubar > menu:is(:hover, [open], [_moz-menuactive]) {
+    background-color: var(--lw-bg-hover-app) !important;
+  }
+
+  :root[windowtype="mail:messageWindow"] #mail-toolbox > #mail-bar3 {
+    padding: var(--lw-space-2) var(--lw-space-8) !important;
+  }
+
+  :root[windowtype="mail:messageWindow"] #mail-bar3 toolbarbutton {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    border-radius: var(--lw-button-radius) !important;
+    box-shadow: none !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  :root[windowtype="mail:messageWindow"] #mail-bar3 toolbarbutton:not([disabled]):hover {
+    background-color: var(--lw-bg-hover-app) !important;
+  }
+
+  :root[windowtype="mail:messageWindow"] #mail-bar3 toolbarbutton:not([disabled]):is([open], :hover:active) {
+    background-color: var(--lw-bg-pressed) !important;
+  }
+
+  :root[windowtype="mail:messageWindow"] #messageBrowser,
+  #tabpanelcontainer browser[src="about:message"] {
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: var(--lw-space-4) var(--lw-pane-gap) var(--lw-pane-gap) !important;
+  }
+
+  /* In a tab the card keeps the space of the mail tab's panes. */
+  #tabpanelcontainer browser[src="about:message"] {
+    margin-block-start: var(--lw-pane-gap) !important;
+  }
+
+  /* Search Messages: the conditions and the results on two cards */
+  :root#searchMailWindow,
+  :root#searchMailWindow > body {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #searchMailWindow :is(#searchTerms, #searchResults) {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin-inline: var(--lw-pane-gap) !important;
+    padding: var(--lw-space-8) var(--lw-space-6) !important;
+  }
+
+  #searchMailWindow #searchTerms {
+    margin-block-start: var(--lw-pane-gap) !important;
+  }
+
+  #searchMailWindow #gray_horizontal_splitter {
+    background-color: transparent !important;
+    border: none !important;
+    min-block-size: var(--lw-pane-gap) !important;
+  }
+
+  #searchMailWindow #threadTree {
+    border: none !important;
+    border-radius: var(--lw-radius-lg) !important;
+  }
+
+  #searchMailWindow #status-bar {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--lw-fg-secondary) !important;
+    font-size: var(--lw-font-size-small) !important;
+  }
+
+  /* The conditions (Search Messages and the filter editor): rows on the card,
+     no box around them */
+  :is(#searchMailWindow, #FilterEditor) #searchTermList,
+  #FilterEditor #filterActionList {
+    background-color: transparent !important;
+    border: none !important;
+  }
+
+  :is(#searchMailWindow, #FilterEditor) #searchTermList > richlistitem,
+  #FilterEditor #filterActionList > richlistitem {
+    border-radius: var(--lw-radius-lg) !important;
+  }
+
+  :is(#searchMailWindow, #FilterEditor) #searchTermList > richlistitem[selected],
+  #FilterEditor #filterActionList > richlistitem[selected] {
+    background-color: var(--lw-row-selected) !important;
+    color: var(--lw-row-fg) !important;
+  }
+
+  /* Filter rule editor: name on the background, the three parts as cards.
+     The id beats dialogs.css (dialogs on the card colour). */
+  :root#FilterEditor,
+  :root#FilterEditor > body,
+  #FilterEditor > body > dialog {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #FilterEditor :is(#applyFiltersSettings, #searchTermListBox, #filterActionsBox) {
+    background-color: var(--lw-pane-bg) !important;
+    border: none !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: var(--lw-space-6) 0 0 !important;
+    padding: var(--lw-space-10) var(--lw-space-12) !important;
+  }
+
+  /* A floated legend is not drawn on the fieldset's border: it becomes the
+     card's heading instead of sticking out of it. */
+  #FilterEditor #applyFiltersSettings > legend {
+    float: inline-start !important;
+    inline-size: 100% !important;
+    padding: 0 !important;
+    margin: 0 0 var(--lw-space-4) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-form-section-fg) !important;
+  }
+
+  #FilterEditor #filterActionsBox > label {
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-form-section-fg) !important;
+  }
+
+  #FilterEditor #gray_horizontal_splitter {
+    background-color: transparent !important;
+    border: none !important;
+    min-block-size: 0 !important;
+  }
+
+  /* OpenPGP key manager: the key list on a card */
+  :root#enigmailKeyManager,
+  :root#enigmailKeyManager > body,
+  #enigmailKeyManager #openPgpKeyManagerDialog {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #enigmailKeyManager #pgpKeyList {
+    background-color: var(--lw-pane-bg) !important;
+    border: none !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    padding: var(--lw-space-4) !important;
+  }
+
+  #enigmailKeyManager #pgpKeyList > treecols {
+    background-color: transparent !important;
+    border-block-end: 1px solid var(--lw-divider) !important;
+  }
+
+  #enigmailKeyManager #statusLine {
+    color: var(--lw-fg-secondary) !important;
+  }
+
+  /* Saved Files: toolbar on the background, the list as a card with rows */
+  :root#aboutDownloads,
+  :root#aboutDownloads > body {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #aboutDownloads #downloadTopBox {
+    background-color: transparent !important;
+    border: none !important;
+    padding: var(--lw-pane-gap) var(--lw-pane-gap) var(--lw-space-8) !important;
+  }
+
+  #aboutDownloads #downloadBottomBox {
+    padding: 0 var(--lw-pane-gap) var(--lw-pane-gap) !important;
+  }
+
+  #aboutDownloads #msgDownloadsRichListBox {
+    background-color: var(--lw-pane-bg) !important;
+    border: none !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    padding: var(--lw-space-4) !important;
+  }
+
+  #aboutDownloads #msgDownloadsRichListBox > richlistitem {
+    border: none !important;
+    border-radius: var(--lw-row-radius) !important;
+  }
+
+  #aboutDownloads #msgDownloadsRichListBox > richlistitem:hover {
+    background-color: var(--lw-row-hover) !important;
+  }
+
+  #aboutDownloads #msgDownloadsRichListBox > richlistitem[selected] {
+    background-color: var(--lw-row-selected) !important;
+    color: var(--lw-row-fg) !important;
+  }
+
+  #aboutDownloads #clearDownloads {
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  /* Import tool: the steps on the background, each step's page on a card.
+     The primary colour of the steps comes from the bridge. */
+  body:has(> #main > nav > #stepNav),
+  :root:has(> body > #main > nav > #stepNav) {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #main:has(> nav > #stepNav) > .tabPane > section {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+  }
+}

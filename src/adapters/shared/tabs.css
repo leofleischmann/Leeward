@@ -1,0 +1,60 @@
+/* Leeward adapter: tab strip (messenger.xhtml)
+ *
+ * Tabs as pills: quiet text on the app background, the active tab raised as a
+ * small card. Thunderbird's own tab line is hidden.
+ *
+ * Thunderbird sources: mail/base/content/messenger.xhtml (#tabs-toolbar),
+ * mail/base/content/widgets/tabmail-tab.js (.tabmail-tab, .tab-content,
+ * .tab-background, .tab-line, .tab-label), mail/themes/shared/mail/tabmail.css.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #messengerWindow #tabs-toolbar {
+    background-color: var(--lw-bg-app) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: var(--lw-tab-fg) !important;
+    padding-block: var(--lw-space-2) var(--lw-space-6) !important;
+    padding-inline: var(--lw-space-8) !important;
+  }
+
+  #messengerWindow .tabmail-tab,
+  #messengerWindow .tabmail-tab[selected] {
+    border-radius: var(--lw-tab-radius) !important;
+    box-shadow: none !important;
+    color: var(--lw-tab-fg) !important;
+    margin-inline-end: var(--lw-space-4) !important;
+  }
+
+  #messengerWindow .tabmail-tab[selected] {
+    color: var(--lw-tab-active-fg) !important;
+  }
+
+  #messengerWindow .tab-background {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: var(--lw-tab-radius) !important;
+    box-shadow: none !important;
+  }
+
+  #messengerWindow .tab-background[selected] {
+    background-color: var(--lw-tab-active-bg) !important;
+    box-shadow: var(--lw-tab-active-shadow) !important;
+  }
+
+  #messengerWindow .tabmail-tab:hover .tab-background:not([selected]) {
+    background-color: var(--lw-tab-hover) !important;
+  }
+
+  #messengerWindow .tab-line {
+    display: none !important;
+  }
+
+  #messengerWindow .tabmail-tab[selected] .tab-label {
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+}

@@ -1,0 +1,26 @@
+/* Leeward adapter override for ESR 153: reading pane
+ *
+ * Sender and actions share one line, as from Thunderbird 161 on. In 153 the
+ * row stacks into a column whenever the message pane is narrower than 768px,
+ * which is always the case next to the message list: inside that media query
+ * `.message-header-wrap:not([hidden])` sets flex-direction: column and wins
+ * over `.message-header-row.header-row-reverse` by source order. 161 dropped
+ * the :not([hidden]), so the row stays reversed and only wraps when the
+ * actions do not fit. Values as computed by 161.
+ *
+ * Thunderbird sources: mail/base/content/msgHdrView.inc.xhtml
+ * (#headerSenderToolbarContainer), mail/themes/shared/mail/messageHeader.css
+ * (.message-header-row, .message-header-wrap).
+ * Checked by: tests/runtime/run.py (contract "sender and actions on one line").
+ * Delete this file together with the esr153 channel.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #headerSenderToolbarContainer {
+    flex-direction: row-reverse !important;
+    align-items: baseline !important;
+  }
+}

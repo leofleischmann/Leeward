@@ -1,0 +1,365 @@
+/* Leeward adapter: results of the global search (glodaFacetView.xhtml in
+ * a search tab)
+ *
+ * The filters stay on the app background like the folder pane: the yes/no
+ * filters (from me, to me, starred, attachments) are toggle chips, the lists
+ * (people, folders, tags) are rows like folders with a quiet count, and the
+ * include/exclude menu is a Leeward popup. The results sit on a card. The
+ * query reads as a title, results are rounded rows without divider lines,
+ * with the subject as a brand link, the excerpt in the normal font, matched
+ * words softly tinted and attachments as chips; no results is a calm hint.
+ *
+ * Thunderbird sources: mail/base/content/glodaFacetView.xhtml (#body,
+ * #gloda-facet-view, .facets-sidebar, #filter-header-label, #main-column,
+ * #query-explanation, #results), mail/base/content/glodaFacet.js
+ * (facet-boolean, facet-boolean-filtered, facet-discrete,
+ * facet-popup-menu: .facet-checkbox-bubble, .facet-checkbox-label,
+ * .facet-checkbox-count, .facet-filter-list, .facet, .facet-content,
+ * .facet-included-header, .barry, .bar, .bar-link, .bar-count, .facet-more,
+ * .popup-menu, .popup-menuitem, .gloda-timeline-button; results: .message,
+ * .message-subject, .message-body, .message-body-fulltext-match,
+ * .message-recipients-group, .message-author, .message-date,
+ * .message-attachments, .message-attachment, .message-attachment-icon,
+ * .results-message-header), mail/themes/shared/mail/glodaFacetView.css
+ * (--linkColor, .results-message-showall-button).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #body:has(> #gloda-facet-view) {
+    --linkColor: var(--lw-fg-brand) !important;
+    background-color: var(--lw-bg-app) !important;
+  }
+
+  #gloda-facet-view {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #gloda-facet-view > .facets-sidebar {
+    background-color: transparent !important;
+    color: var(--lw-nav-fg) !important;
+    padding: var(--lw-space-16) var(--lw-space-12) var(--lw-space-16) var(--lw-space-16) !important;
+  }
+
+  /* ----- Filters ----- */
+
+  #gloda-facet-view #filter-header-label {
+    font-family: var(--lw-title-font) !important;
+    font-size: var(--lw-font-size-body-large) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-fg-primary) !important;
+    margin: var(--lw-space-4) var(--lw-space-4) var(--lw-space-12) !important;
+  }
+
+  /* The yes/no filters as a row of chips (the line break between them goes). */
+  .facets-sidebar > div:has(> facet-boolean) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--lw-space-6) !important;
+    margin-inline: var(--lw-space-4) !important;
+  }
+
+  .facets-sidebar > div:has(> facet-boolean) > br {
+    display: none !important;
+  }
+
+  .facets-sidebar :is(facet-boolean, facet-boolean-filtered) {
+    padding: 0 !important;
+  }
+
+  .facets-sidebar .facet-checkbox-bubble {
+    align-items: center !important;
+    gap: var(--lw-space-6) !important;
+    box-sizing: border-box !important;
+    min-block-size: var(--lw-icon-button-size) !important;
+    padding: 0 var(--lw-space-12) !important;
+    border: 1px solid var(--lw-toggle-border) !important;
+    border-radius: var(--lw-toggle-radius) !important;
+    background-color: var(--lw-toggle-bg) !important;
+    color: var(--lw-toggle-fg) !important;
+  }
+
+  .facets-sidebar :is(facet-boolean, facet-boolean-filtered):not([disabled]):hover > .facet-checkbox-bubble {
+    background-color: var(--lw-toggle-hover) !important;
+    color: var(--lw-toggle-fg) !important;
+  }
+
+  .facets-sidebar :is(facet-boolean, facet-boolean-filtered)[checked]:not([disabled]) > .facet-checkbox-bubble {
+    background-color: var(--lw-toggle-on-bg) !important;
+    border-color: var(--lw-toggle-on-border) !important;
+    color: var(--lw-toggle-on-fg) !important;
+  }
+
+  .facets-sidebar :is(.facet-checkbox-label, .facet-checkbox-count) {
+    margin: 0 !important;
+  }
+
+  /* The count without brackets, quieter than the name. */
+  .facets-sidebar .facet-checkbox-count {
+    color: var(--lw-toggle-count) !important;
+    font-size: var(--lw-font-size-small) !important;
+  }
+
+  .facets-sidebar .facet-checkbox-count::before,
+  .facets-sidebar .facet-checkbox-count::after {
+    content: none !important;
+  }
+
+  .facets-sidebar [checked]:not([disabled]) > .facet-checkbox-bubble > .facet-checkbox-count {
+    color: inherit !important;
+  }
+
+  .facets-sidebar facet-boolean-filtered > .facet-filter-list {
+    margin-block-start: var(--lw-space-6) !important;
+    border-radius: var(--lw-input-radius) !important;
+  }
+
+  /* Lists (people, folders, tags, mailing lists): rows like folders. */
+  .facets-sidebar facet-discrete {
+    display: block !important;
+    padding: 0 !important;
+    margin-block-start: var(--lw-space-20) !important;
+  }
+
+  .facets-sidebar .facet > h2 {
+    font-size: var(--lw-nav-section-size) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-nav-section-fg) !important;
+    margin: 0 var(--lw-space-8) var(--lw-space-4) !important;
+  }
+
+  .facets-sidebar .facet-content > h3 {
+    font-size: var(--lw-font-size-caption) !important;
+    font-weight: var(--lw-weight-regular) !important;
+    color: var(--lw-fg-tertiary) !important;
+    margin: var(--lw-space-8) var(--lw-space-8) var(--lw-space-2) !important;
+  }
+
+  .facets-sidebar .barry {
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .facets-sidebar .bar {
+    border: none !important;
+    border-radius: var(--lw-nav-item-radius) !important;
+    margin-block: 1px !important;
+    background-color: transparent !important;
+  }
+
+  .facets-sidebar .bar-link {
+    color: var(--lw-nav-fg) !important;
+    padding-block: var(--lw-space-6) !important;
+    padding-inline: var(--lw-space-8) var(--lw-space-24) !important;
+  }
+
+  .facets-sidebar .bar-count {
+    inset-block: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    line-height: normal !important;
+    color: var(--lw-nav-count-muted) !important;
+    font-size: var(--lw-nav-count-size) !important;
+  }
+
+  .facets-sidebar .bar:is(:hover, :focus) {
+    background-color: var(--lw-nav-item-hover) !important;
+  }
+
+  .facets-sidebar .bar:is(:hover, :focus) > :is(.bar-link, .bar-count) {
+    color: var(--lw-nav-fg) !important;
+  }
+
+  .facets-sidebar .bar[selected] {
+    background-color: var(--lw-nav-item-selected) !important;
+  }
+
+  .facets-sidebar .bar[selected] > .bar-link {
+    color: var(--lw-nav-fg) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  .facets-sidebar .bar[selected] > .bar-count {
+    color: var(--lw-nav-count) !important;
+  }
+
+  .facets-sidebar .facet-more {
+    appearance: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: var(--lw-nav-item-radius) !important;
+    color: var(--lw-fg-brand) !important;
+    padding: var(--lw-space-4) var(--lw-space-8) !important;
+    margin-inline: 0 !important;
+  }
+
+  .facets-sidebar .facet-more:hover {
+    background-color: var(--lw-nav-item-hover) !important;
+  }
+
+  /* Include / exclude menu of a list row */
+  #body .popup-menu {
+    background-color: var(--lw-menu-bg) !important;
+    color: var(--lw-menu-fg) !important;
+    border: 1px solid var(--lw-menu-border) !important;
+    border-radius: var(--lw-menu-radius) !important;
+    box-shadow: var(--lw-popup-shadow) !important;
+    padding: var(--lw-space-4) !important;
+  }
+
+  #body .popup-menu .popup-menuitem {
+    border-radius: var(--lw-menu-item-radius) !important;
+    padding: var(--lw-space-6) var(--lw-space-10) !important;
+  }
+
+  #body .popup-menu .popup-menuitem:is(:hover, :focus) {
+    background-color: var(--lw-menu-item-hover) !important;
+    color: var(--lw-menu-fg) !important;
+  }
+
+  /* ----- Results ----- */
+
+  #gloda-facet-view > #main-column {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin: var(--lw-pane-gap) var(--lw-pane-gap) var(--lw-pane-gap) 0 !important;
+    padding: var(--lw-space-4) var(--lw-space-24) var(--lw-space-16) !important;
+    min-block-size: calc(100vh - 2 * var(--lw-pane-gap)) !important;
+    box-sizing: border-box !important;
+    max-inline-size: none !important;
+  }
+
+  #gloda-facet-view #header {
+    margin-block-start: var(--lw-space-16) !important;
+  }
+
+  #query-explanation {
+    font-family: var(--lw-title-font) !important;
+    font-size: var(--lw-title-size) !important;
+  }
+
+  #gloda-facet-view .results-message-header {
+    border-block-end: 1px solid var(--lw-divider) !important;
+  }
+
+  #gloda-facet-view .results-message-showall-button:is(:hover, :focus) {
+    background-color: var(--lw-button-hover) !important;
+    color: var(--lw-fg-brand) !important;
+  }
+
+  #gloda-facet-view .gloda-timeline-button[checked] {
+    background-color: var(--lw-toggle-on-bg) !important;
+    border-color: var(--lw-toggle-on-border) !important;
+    color: var(--lw-toggle-on-fg) !important;
+    box-shadow: none !important;
+  }
+
+  /* No results: a calm hint instead of a large brand-coloured picture */
+  #gloda-facet-view span.empty {
+    color: var(--lw-fg-secondary) !important;
+    font-size: var(--lw-font-size-body-large) !important;
+  }
+
+  #gloda-facet-view img.empty {
+    inline-size: 64px !important;
+    block-size: 64px !important;
+    margin: var(--lw-space-24) auto var(--lw-space-8) !important;
+    fill: var(--lw-fg-tertiary) !important;
+  }
+
+  /* Results as rows */
+  #gloda-facet-view .message {
+    font-family: inherit !important;
+    font-size: var(--lw-font-size-body) !important;
+    padding: var(--lw-space-10) var(--lw-space-12) !important;
+    margin-block-end: var(--lw-space-2) !important;
+    border: none !important;
+    border-radius: var(--lw-row-radius) !important;
+    box-shadow: none !important;
+    color: var(--lw-row-fg) !important;
+  }
+
+  #gloda-facet-view .message:hover {
+    background-color: var(--lw-row-hover) !important;
+  }
+
+  #gloda-facet-view .message-header {
+    margin-block-end: var(--lw-space-4) !important;
+  }
+
+  #gloda-facet-view .message-subject {
+    font-size: var(--lw-font-size-body-large) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    border-radius: var(--lw-radius-md) !important;
+  }
+
+  #gloda-facet-view .message-author {
+    color: var(--lw-row-fg) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  #gloda-facet-view .message-date {
+    color: var(--lw-row-meta) !important;
+    font-size: var(--lw-row-meta-size) !important;
+  }
+
+  #gloda-facet-view .message-recipients-group {
+    margin: var(--lw-space-2) 0 0 !important;
+    color: var(--lw-row-fg-secondary) !important;
+    font-size: var(--lw-font-size-small) !important;
+  }
+
+  #gloda-facet-view .message-recipients-group > * {
+    color: inherit !important;
+  }
+
+  #gloda-facet-view .message-body {
+    font-family: inherit !important;
+    font-size: var(--lw-font-size-body) !important;
+    color: var(--lw-row-fg-secondary) !important;
+    margin: var(--lw-space-4) 0 0 !important;
+  }
+
+  #gloda-facet-view .message-body-fulltext-match {
+    background-color: var(--lw-search-match-bg) !important;
+    color: var(--lw-search-match-fg) !important;
+    border-radius: var(--lw-radius-sm) !important;
+    padding-inline: var(--lw-space-2) !important;
+  }
+
+  /* Attachments as chips under the excerpt. Thunderbird shows the paper clip
+     for every message, also without attachments: only show it with names. */
+  #gloda-facet-view .message-attachments {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: var(--lw-space-6) !important;
+    text-align: start !important;
+    margin-block-start: var(--lw-space-6) !important;
+  }
+
+  #gloda-facet-view .message-attachments:not(:has(> .message-attachment)) {
+    display: none !important;
+  }
+
+  #gloda-facet-view .message-attachment-icon {
+    fill: var(--lw-icon-button-fg) !important;
+  }
+
+  #gloda-facet-view .message-attachment {
+    background-color: var(--lw-chip-bg) !important;
+    color: var(--lw-chip-fg) !important;
+    border-radius: var(--lw-radius-circle) !important;
+    padding: var(--lw-space-2) var(--lw-space-10) !important;
+    font-size: var(--lw-font-size-small) !important;
+  }
+
+  #gloda-facet-view .message-attachment::after {
+    content: none !important;
+  }
+}

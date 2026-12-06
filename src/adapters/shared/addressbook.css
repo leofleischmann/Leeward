@@ -1,0 +1,55 @@
+/* Leeward adapter: address book (about:addressbook)
+ *
+ * Same structure as the mail tab: the book list sits on the app background,
+ * the contact list and the contact details are cards. Rows and selection use
+ * the list tokens through the bridge (--tree-card-*, --listbox-*).
+ *
+ * Thunderbird sources: mail/components/addrbook/content/aboutAddressBook.xhtml
+ * (#booksPane, #booksPaneHeaderBar, #books, #booksSplitter, #cardsPane,
+ * #cardsPaneHeader, #cards, #detailsPane, #searchInput),
+ * mail/themes/shared/mail/aboutAddressBook.css.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  body:has(> #booksPane) {
+    background-color: var(--lw-bg-app) !important;
+    color: var(--lw-fg-primary) !important;
+  }
+
+  #booksPane,
+  #booksPaneHeaderBar {
+    background-color: var(--lw-nav-bg) !important;
+    color: var(--lw-nav-fg) !important;
+    border: none !important;
+  }
+
+  #books li > .bookRow-container,
+  #books li > .listRow-container {
+    border-radius: var(--lw-nav-item-radius) !important;
+  }
+
+  body:has(> #booksPane) > :is(#cardsPane, #detailsPane) {
+    background-color: var(--lw-pane-bg) !important;
+    border-radius: var(--lw-pane-radius) !important;
+    box-shadow: var(--lw-pane-shadow) !important;
+    margin-block: 0 var(--lw-pane-gap) !important;
+    overflow: hidden !important;
+  }
+
+  body:has(> #booksPane) > #detailsPane {
+    margin-inline-end: var(--lw-pane-gap) !important;
+  }
+
+  #cardsPaneHeader {
+    background-color: var(--lw-pane-bg) !important;
+    border-block-end: 1px solid var(--lw-divider) !important;
+  }
+
+  body:has(> #booksPane) > hr[is="pane-splitter"] {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+}

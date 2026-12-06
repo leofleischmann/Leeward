@@ -1,0 +1,201 @@
+/* Leeward adapter for the add-on "Conversations For Thunderbird" (its message
+ * view, chrome://conversations/content/experiment-api/stub.html, shown in the
+ * reading pane): quiet buttons and links instead of large boxes, and the
+ * contact card on hovering a sender as a compact popup like Leeward's menus.
+ *
+ * tools/build.py puts this file into userContent.css only, inside
+ * @-moz-document for the add-on's pages, together with the tokens: plain class
+ * selectors cannot reach anything else. User sheets apply inside shadow trees,
+ * so the add-on's components (conversation-footer, contact-detail) are reached
+ * by their inner classes.
+ *
+ * Add-on sources (version 4.3): experiment-api/stub.html, content/quickreply.css
+ * (.quickReply, .replyBoxWrapper, .replyBox), content/conversation.css
+ * (.bottom-links, .link), content/components/message/tooltip.css (.tooltip,
+ * .arrow), the contact-detail component (.authorInfoContainer, .authorInfo,
+ * .name, .authorEmail, .copyEmail, .authorPicture, .tipFooter).
+ * Checked at runtime with the add-on installed (tests/runtime/run.py
+ * --conversations, CONTRIBUTING.md), not by the static test (its sources are
+ * not Thunderbird's).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  /* Reply and reply all: buttons of normal size at the start, not boxes
+     across the whole pane. */
+  .quickReply.collapsed {
+    background-color: transparent !important;
+    border-top: 1px solid var(--lw-divider) !important;
+    padding: var(--lw-space-8) var(--lw-space-12) !important;
+  }
+
+  .quickReply.collapsed .replyBoxWrapper {
+    gap: var(--lw-space-8) !important;
+    justify-content: flex-start !important;
+  }
+
+  .quickReply.collapsed .replyBox {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--lw-space-6) !important;
+    inline-size: auto !important;
+    block-size: var(--lw-button-height) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding-inline: var(--lw-space-16) !important;
+    line-height: normal !important;
+    font-size: var(--lw-font-size-body) !important;
+    color: var(--lw-button-fg) !important;
+    background-color: var(--lw-button-bg) !important;
+    border: 1px solid var(--lw-button-border) !important;
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  .quickReply.collapsed .replyBox:hover {
+    background-color: var(--lw-button-hover) !important;
+  }
+
+  .quickReply.collapsed .replyBox:focus-visible {
+    outline: 2px solid var(--lw-stroke-focus) !important;
+    outline-offset: 1px !important;
+  }
+
+  .quickReply.collapsed .replyBox > span::first-letter {
+    text-transform: uppercase !important;
+  }
+
+  /* Forward / print this conversation: two quiet text buttons; the dash
+     between them stays, in the quietest text colour. */
+  .bottom-links {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: var(--lw-space-2) !important;
+    padding: var(--lw-space-4) var(--lw-space-12) var(--lw-space-12) !important;
+    font-size: var(--lw-font-size-small) !important;
+    color: var(--lw-fg-tertiary) !important;
+  }
+
+  .bottom-links > .link {
+    padding: var(--lw-space-4) var(--lw-space-8) !important;
+    font-size: var(--lw-font-size-small) !important;
+    color: var(--lw-fg-secondary) !important;
+    text-decoration: none !important;
+    border-radius: var(--lw-menu-item-radius) !important;
+    cursor: pointer !important;
+  }
+
+  .bottom-links > .link:hover {
+    color: var(--lw-fg-primary) !important;
+    background-color: var(--lw-icon-button-hover) !important;
+  }
+
+  /* Contact card on hovering a sender: compact, like a menu, above the
+     reply buttons (which come later in the page). */
+  contact-detail {
+    z-index: 10 !important;
+  }
+
+  .tooltip {
+    min-width: 0 !important;
+    max-width: 26rem !important;
+    padding: var(--lw-space-8) !important;
+    line-height: normal !important;
+    color: var(--lw-menu-fg) !important;
+    background-color: var(--lw-menu-bg) !important;
+    border: 1px solid var(--lw-menu-border) !important;
+    border-radius: var(--lw-menu-radius) !important;
+    box-shadow: var(--lw-popup-shadow) !important;
+  }
+
+  .tooltip > .arrow {
+    display: none !important;
+  }
+
+  .authorInfoContainer {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--lw-space-12) !important;
+    padding: var(--lw-space-4) var(--lw-space-4) var(--lw-space-8) !important;
+  }
+
+  .authorInfo {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--lw-space-2) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .authorInfo > .name {
+    float: none !important;
+    font-size: var(--lw-font-size-body-large) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  .authorEmail {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--lw-space-4) !important;
+    font-size: var(--lw-font-size-small) !important;
+    color: var(--lw-fg-secondary) !important;
+  }
+
+  .authorPicture {
+    order: -1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .authorPicture > img {
+    inline-size: var(--lw-avatar-size-large) !important;
+    block-size: var(--lw-avatar-size-large) !important;
+    border-radius: var(--lw-radius-circle) !important;
+    background-color: var(--lw-avatar-bg) !important;
+  }
+
+  .copyEmail,
+  .tipFooter > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-inline-size: var(--lw-space-24) !important;
+    block-size: var(--lw-space-24) !important;
+    margin: 0 !important;
+    padding: 0 var(--lw-space-6) !important;
+    font-size: var(--lw-font-size-small) !important;
+    color: var(--lw-icon-button-fg) !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: var(--lw-menu-item-radius) !important;
+  }
+
+  .copyEmail:hover,
+  .tipFooter > button:hover {
+    color: var(--lw-fg-primary) !important;
+    background-color: var(--lw-menu-item-hover) !important;
+  }
+
+  .tipFooter {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--lw-space-2) !important;
+    margin: 0 !important;
+    padding: var(--lw-space-6) 0 0 !important;
+    background-color: transparent !important;
+    border-top: 1px solid var(--lw-divider) !important;
+    border-radius: 0 !important;
+    float: none !important;
+  }
+
+  .tipFooter > button {
+    float: none !important;
+  }
+
+  .tipFooter > .createFilter {
+    margin-inline-start: auto !important;
+  }
+}

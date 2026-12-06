@@ -1,0 +1,111 @@
+/* Leeward adapter: folder pane (about:3pane)
+ *
+ * Navigation list on the app background: taller rounded rows, line icons in
+ * one neutral colour, the selected folder tinted with a small brand pill on
+ * the start edge and a brand icon, accounts as quiet section headings, unread
+ * counts as plain numbers, "New message" as a full-width primary button.
+ * Colours come from bridge/shared.css (--list-container-*, --folder-color-*).
+ *
+ * Thunderbird sources: mail/base/content/about3Pane.xhtml (#folderPane,
+ * #folderPaneHeaderBar, #folderPaneWriteMessage, #folderTree, folderTemplate:
+ * .container, .icon, .name, .folder-count-badge, .unread-count, .total-count),
+ * mail/themes/shared/mail/about3Pane.css, list-container.css,
+ * tree-listbox.css (li > div min-block-size: --list-item-min-height).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@media not ((prefers-contrast) or (forced-colors)) {
+  #folderPane,
+  #folderPaneHeaderBar {
+    background-color: var(--lw-nav-bg) !important;
+    color: var(--lw-nav-fg) !important;
+    border: none !important;
+  }
+
+  #folderPaneHeaderBar {
+    padding: var(--lw-space-4) var(--lw-space-8) var(--lw-space-8) !important;
+    gap: var(--lw-space-4) !important;
+  }
+
+  /* The icon is a background image placed at --button-padding (widgets.css,
+     .icon-button); never change the padding, or the text runs into it.
+     The button takes the free width of the header so the label fits. */
+  #folderPaneWriteMessage {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    min-block-size: var(--lw-button-height) !important;
+    border-radius: var(--lw-button-radius) !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    box-shadow: none !important;
+  }
+
+  #folderPaneHeaderBar :is(#folderPaneGetMessages, #folderPaneMoreButton) {
+    flex: 0 0 auto !important;
+    border-radius: var(--lw-button-radius) !important;
+  }
+
+  /* Rows */
+  #folderTree li > .container {
+    min-block-size: calc(var(--list-item-min-height) + var(--lw-nav-item-extra-height)) !important;
+    border-radius: var(--lw-nav-item-radius) !important;
+    color: var(--lw-nav-fg) !important;
+    margin-inline: var(--lw-space-8) !important;
+  }
+
+  #folderTree .icon {
+    fill: transparent !important;
+  }
+
+  #folderTree li.selected > .container > .name {
+    font-weight: var(--lw-weight-semibold) !important;
+  }
+
+  #folderTree li.selected > .container > .icon {
+    --icon-color: var(--lw-nav-icon-selected) !important;
+  }
+
+  /* Selection pill on the start edge */
+  #folderTree li.selected > .container::before {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline-start: 0 !important;
+    inset-block: 25% !important;
+    inline-size: var(--lw-indicator-width) !important;
+    border-radius: var(--lw-indicator-radius) !important;
+    background-color: var(--lw-nav-indicator) !important;
+  }
+
+  /* Accounts read as section headings, without the account icon */
+  #folderTree li[data-server-type] > .container > .name {
+    font-weight: var(--lw-weight-semibold) !important;
+    color: var(--lw-nav-section-fg) !important;
+    font-size: var(--lw-nav-section-size) !important;
+  }
+
+  #folderTree li[data-server-type] > .container > .icon {
+    display: none !important;
+  }
+
+  #folderTree > li:not(:first-of-type) > .mode-container {
+    border-block-start: none !important;
+  }
+
+  #folderTree .folder-count-badge {
+    background-color: transparent !important;
+    border: none !important;
+    font-weight: var(--lw-weight-semibold) !important;
+    font-size: var(--lw-nav-count-size) !important;
+    padding: 0 !important;
+  }
+
+  #folderTree .unread-count {
+    color: var(--lw-nav-count) !important;
+  }
+
+  #folderTree .total-count {
+    color: var(--lw-nav-count-muted) !important;
+    font-weight: var(--lw-weight-regular) !important;
+  }
+}

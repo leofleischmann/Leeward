@@ -1,0 +1,11 @@
+/* A user's own accent, as documented in README ("Make it yours"): appended
+ * below the @import line of userChrome.css by tests/runtime/run.py --user-css.
+ * Values: a purple ramp. */
+:root {
+  --lw-brand-40: #31135e;
+  --lw-brand-60: #491d8b;
+  --lw-brand-70: #6929c4;
+  --lw-brand-80: #8a3ffc;
+  --lw-brand-100: #a56eff;
+  --lw-brand-110: #be95ff;
+}
